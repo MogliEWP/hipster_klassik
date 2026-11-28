@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klassik-Zeitreise</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0f6;--surf:#fff;--ink:#1e1626;--mute:#6a5f76;--vel:#6b1e3a;--velt:#fff;--brass:#b08a3e;--ok:#2e7d4f;--bad:#b3261e;--line:#d9d2e0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17111c;--surf:#241b2c;--ink:#f1ecf5;--mute:#a99db6;--vel:#c05a7d;--velt:#17111c;--brass:#d4ae5f;--ok:#6fcf97;--bad:#ff8a80;--line:#3a2f45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17111c;--surf:#241b2c;--ink:#f1ecf5;--mute:#a99db6;--vel:#c05a7d;--velt:#17111c;--brass:#d4ae5f;--ok:#6fcf97;--bad:#ff8a80;--line:#3a2f45;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Source Sans 3",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:2.6rem;font-weight:700;color:var(--vel)}
+h2{font-size:1.8rem}h3{font-size:1.3rem}
+p{margin:.3em 0 .8em}.mute{color:var(--mute)}
+button{font:inherit;font-weight:600;border:2px solid var(--vel);background:var(--surf);color:var(--vel);border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer}
+button.pri{background:var(--vel);color:var(--velt)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button.big{width:100%;margin-top:10px;font-size:1.1rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 40%}
+input[type=text]{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);margin-bottom:8px}
+.opt{display:block;border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--surf);cursor:pointer}
+.opt input{margin-right:10px;accent-color:var(--vel)}
+.opt.sel{border-color:var(--vel)}
+.bar{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--brass);padding-bottom:6px;margin-bottom:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--brass);border-radius:6px;padding:10px 14px;margin:0}
+.card b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;color:var(--vel)}
+.slot{display:block;width:100%;min-height:44px;margin:4px 0;border:2px dashed var(--line);background:transparent;color:var(--mute);font-weight:400;border-radius:8px}
+.slot.sel{border:2px solid var(--vel);background:var(--vel);color:var(--velt);font-weight:600}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.play{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;margin:12px 0}
+audio{width:100%;margin-top:8px}
+.note{font-size:.9rem;color:var(--mute)}
+.res{border-radius:12px;padding:14px 16px;margin:12px 0;border:2px solid var(--line);background:var(--surf)}
+.hero,.bar{position:relative;overflow:hidden;background:linear-gradient(135deg,#3f0f24,#6b1e3a);color:#f6efe0;border-radius:12px;border-bottom:3px solid #d4ae5f}
+.hero{margin:0 0 18px;padding:26px 20px 22px}
+.hero::before,.bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:41px;margin-top:-20px;background:repeating-linear-gradient(to bottom,rgba(212,174,95,.4) 0 1px,transparent 1px 10px)}
+.hero::after{content:"\266A  \266B";position:absolute;right:16px;top:6px;font-size:2.6rem;color:rgba(212,174,95,.55)}
+.hero>*,.bar>*{position:relative}
+.hero h1{color:#f6efe0;font-style:italic;margin:0 0 .2em;text-shadow:0 1px 0 #3f0f24}
+.hero p{margin:0;color:#e6d9b8}
+.bar{padding:14px 16px;margin-bottom:16px}
+.bar h2{font-style:italic;color:#f6efe0}
+.bar .mute{color:#e6d9b8}
+.card{border-left:6px solid var(--ep,var(--brass));background:linear-gradient(90deg,color-mix(in srgb,var(--ep,#b08a3e) 14%,var(--surf)),var(--surf) 55%)}
+.card b{font-size:1.9rem}
+.card .ep{font-family:"Cormorant Garamond",Georgia,serif;color:var(--mute);margin-left:8px}
+.card .wk{font-style:italic}
+.ytw{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytw .cover{position:absolute;left:0;right:0;top:0;bottom:46px;background:linear-gradient(135deg,#3f0f24,#6b1e3a);display:flex;align-items:center;justify-content:center;color:#d4ae5f;font-size:3.2rem}
+h2,h3{font-style:italic}
+.play{border:1px solid var(--brass);box-shadow:inset 0 0 0 4px var(--surf),inset 0 0 0 5px var(--line)}
+.play h3::before{content:"\266A ";color:var(--brass)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ---------- Stückliste ----------
+// Pro Stück optional: v:"YouTube-Link" (mit ?t=30 für die Startsekunde), s:Startsekunde, e:Endsekunde
+const PIECES = {
+ 1:{c:"Antonio Vivaldi",w:"Die vier Jahreszeiten – Frühling",y:1725,a:""},
+ 2:{c:"Johann Sebastian Bach",w:"Brandenburgisches Konzert Nr. 3",y:1721,a:""},
+ 3:{c:"Georg Friedrich Händel",w:"Wassermusik",y:1717,a:""},
+ 4:{c:"Wolfgang Amadeus Mozart",w:"Eine kleine Nachtmusik",y:1787,a:""},
+ 5:{c:"Ludwig van Beethoven",w:"Sinfonie Nr. 5, 1. Satz",y:1808,a:""},
+ 6:{c:"Ludwig van Beethoven",w:"Für Elise",y:1810,a:""},
+ 7:{c:"Franz Schubert",w:"Ave Maria",y:1825,a:""},
+ 8:{c:"Bedřich Smetana",w:"Die Moldau",y:1874,a:""},
+ 9:{c:"Edvard Grieg",w:"Morgenstimmung (Peer Gynt)",y:1875,a:""},
+ 10:{c:"Peter Tschaikowsky",w:"Schwanensee – Szene",y:1876,a:""},
+ 11:{c:"Claude Debussy",w:"Clair de Lune",y:1905,a:""},
+ 12:{c:"Maurice Ravel",w:"Boléro",y:1928,a:""}
+};
+const MODES = {
+ normal:{n:"Normal",d:"Stück in die eigene Zeitleiste einordnen."},
+ experte:{n:"Experte",d:"Zusätzlich Komponist und Werk nennen: 1 Token."},
+ profi:{n:"Profi",d:"Wie Experte, plus Jahr auf 5 Jahre genau: 1 Token."},
+ epoche:{n:"Epochen",d:"Nur die richtige Epoche wählen – für Einsteiger."}
+};
+const EPOCHS = [["Barock",0,1750],["Klassik",1750,1820],["Romantik",1820,1900],["Moderne",1900,3000]];
+const epochOf = y => EPOCHS.find(e => y >= e[1] && y < e[2])[0];
+
+// ---------- Zustand ----------
+const KEY = "klassik-zeitreise-v1";
+let S = load() || {phase:"setup",mode:"normal",target:8,names:["Oma","Opa"]};
+function guardState(){ if(S.phase==="game"){ const ids=[...S.players.flatMap(p=>p.tl),...S.deck,...(S.active?[S.active]:[])]; if(ids.some(i=>!PIECES[i])) S.phase="setup"; } }
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $ = h => { document.getElementById("app").innerHTML = h; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EPCOL = {Barock:"#b08a3e",Klassik:"#4a6fa5",Romantik:"#a0476b",Moderne:"#3c8a84"};
+const cardHtml = id => { const P = PIECES[id], e = epochOf(P.y); return `<p class="card" style="--ep:${EPCOL[e]}"><b>${P.y}</b><i class="ep">${e}</i><br>${esc(P.c)}<br><span class="wk">${esc(P.w)}</span></p>`; };
+
+function startGame(){
+ const names = S.names.map(n=>n.trim()).filter(Boolean);
+ if(Object.keys(PIECES).length < names.length+1){ const m = document.getElementById("impmsg"); if(m) m.textContent = "Zu wenige Stücke ("+Object.keys(PIECES).length+"): Für "+names.length+" Mitspieler braucht es mindestens "+(names.length+1)+"."; return; }
+ const ids = Object.keys(PIECES).map(Number).sort(()=>Math.random()-.5);
+ S.players = names.map(n=>({n, tl:[ids.pop()], tokens:0}));
+ S.deck = ids; S.cur = 0; S.active = null; S.pick = null; S.revealed = false;
+ S.phase = "game"; S.winner = null; save();
+ if(!checkHash()) render();
+}
+function used(id){ return !S.deck.includes(id); }
+function checkHash(){
+ const id = parseInt(location.hash.replace("#",""),10);
+ if(S.phase!=="game" || !id || !PIECES[id] || S.active===id) return false;
+ if(S.revealed) return false;
+ if(used(id)){ S.msg = "Karte "+id+" wurde schon gespielt."; render(); return true; }
+ S.active = id; S.pick = null; S.msg = null; save(); render(); return true;
+}
+window.addEventListener("hashchange",checkHash);
+
+// ---------- Ansichten ----------
+function render(){
+ if(S.phase==="setup") return setup();
+ if(S.winner!=null) return winner();
+ game();
+}
+function setup(){
+ const rows = S.names.map((n,i)=>`<input type="text" value="${esc(n)}" aria-label="Spieler ${i+1}" oninput="S.names[${i}]=this.value">`).join("");
+ const modes = Object.entries(MODES).map(([k,m])=>`<label class="opt ${S.mode===k?"sel":""}"><input type="radio" name="m" ${S.mode===k?"checked":""} onchange="S.mode='${k}';setup()"><b>${m.n}</b><br><span class="mute">${m.d}</span></label>`).join("");
+ $(`<header class="hero"><h1>Klassik-Zeitreise</h1><p>Hören, einordnen, gewinnen: Wer zuerst ${S.target} Stücke richtig in der Zeitleiste hat, siegt.</p></header>
+ <h2>Mitspieler</h2>${rows}
+ <div class="row"><button onclick="S.names.length<6&&S.names.push('');setup()">Mitspieler hinzufügen</button><button onclick="S.names.length>1&&S.names.pop();setup()">Letzten entfernen</button></div>
+ <h2 style="margin-top:20px">Modus</h2>${modes}
+ <h2 style="margin-top:20px">Siegziel</h2>
+ <div class="row">${[5,8,10].map(n=>`<button class="${S.target===n?"pri":""}" onclick="S.target=${n};setup()">${n} Karten</button>`).join("")}</div>
+ <h2 style="margin-top:20px">Weitere Einstellungen</h2><label class="opt ${S.varOpt?"sel":""}"><input type="checkbox" ${S.varOpt?"checked":""} onchange="S.varOpt=this.checked;save();setup()"><b>Andere Version anhören</b><br><span class="mute">Bei Stücken mit mehreren Aufnahmen gibt es einen Knopf zum Wechseln.</span></label>
+ <h2 style="margin-top:24px">Eigene Stücke testen</h2><p class="note">Wähle <b>stuecke.json</b> und die fertigen Dateien <b>1.mp3, 2.mp3, …</b> aus dem Ordner audio aus (mehrere gleichzeitig mit Cmd+A oder nacheinander: sie werden gesammelt). Es werden mindestens 3 Stücke mit Audio gebraucht.</p><p style="margin:6px 0"><b>Dateien</b> (einzeln oder mehrere):</p><input type="file" multiple onchange="importFiles(this)" aria-label="Dateien auswählen"><p style="margin:10px 0 6px"><b>oder ganzer Ordner</b> (z. B. audio):</p><input type="file" webkitdirectory multiple onchange="importFiles(this)" aria-label="Ordner auswählen"><p class="note" id="impmsg"></p>
+ <button class="pri big" onclick="startGame()">Spiel starten</button>`);
+}
+function game(){
+ const p = S.players[S.cur], id = S.active, ep = S.mode==="epoche";
+ const head = `<div class="bar"><h2 style="margin:0">${esc(p.n)} ist dran</h2><span class="mute">${MODES[S.mode].n}</span></div>`;
+ if(id==null){
+  const left = S.deck.length;
+  $(head+`<p>${S.msg?`<b class="bad">${esc(S.msg)}</b><br>`:""}Halte das Handy an die nächste Karte.</p>
+  ${tl(p,false)}
+  <button class="big" onclick="rnd()" ${left?"":"disabled"}>Zufällige Karte ziehen (zum Testen)</button>
+  ${score()}<p class="note">Noch ${left} Karten im Stapel.</p>
+  ${S.ce?`<p><b>Spiel wirklich beenden?</b></p><div class="row"><button class="pri" onclick="S.ce=false;S.phase='setup';save();render()">Ja, beenden</button><button onclick="S.ce=false;render()">Zurück</button></div>`:`<button onclick="S.ce=true;render()">Spiel beenden</button>`}`);
+  return;
+ }
+ const P = PIECES[id];
+ const player = `<div class="play"><h3>Welches Stück ist das?</h3>${P.a?`<div id="yt"><button class="pri big" onclick="playA()">▶ Abspielen</button></div>`:P.v?`<div id="yt"><button class="pri big" onclick="playYt()">▶ Abspielen</button></div>`:`<p class="note">Platzhalter: Hier läuft später die Aufnahme zu Karte ${id}.</p>`}</div>`;
+ if(!S.revealed){
+  let pick;
+  if(ep) pick = `<h3>In welche Epoche gehört es?</h3><div class="row">${EPOCHS.map(e=>`<button class="${S.pick===e[0]?"pri":""}" onclick="S.pick='${e[0]}';save();render()">${e[0]}</button>`).join("")}</div><p class="note">${EPOCHS.map(e=>e[0]+": "+(e[1]||"bis")+(e[2]<3000?"–"+e[2]:" ab")).join(" · ").replace(/bis–/,"bis ")}</p>`;
+  else pick = `<h3>Wo gehört es in deine Zeitleiste?</h3>${tl(p,true)}`;
+  $(head+player+pick+`<button class="pri big" ${S.pick==null?"disabled":""} onclick="reveal()">Auflösen</button>`);
+  return;
+ }
+ const r = S.res, extras = S.mode==="experte"||S.mode==="profi";
+ $(head+`<div class="res"><h3 class="${r.ok?"ok":"bad"}">${r.ok?"Richtig!":"Leider falsch."}</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P.y)}</p></div>
+ ${extras?`<h3>Zusatzpunkte</h3>
+ <label class="opt"><input type="checkbox" id="x1">Komponist und Werk genannt</label>
+ ${S.mode==="profi"?`<label class="opt"><input type="checkbox" id="x2">Jahr auf 5 Jahre genau</label>`:""}`:""}
+ <button class="pri big" onclick="next()">Weiter</button>`);
+}
+function tl(p,pickable){
+ const ids = p.tl, n = ids.length;
+ let h = "";
+ const slot = i => pickable ? `<button class="slot ${S.pick===i?"sel":""}" onclick="S.pick=${i};save();render()">${S.pick===i?"Hier eingeordnet":"hier einordnen"}</button>` : "";
+ h += slot(0);
+ ids.forEach((id,i)=>{ h += cardHtml(id)+slot(i+1); });
+ return `<h3>Zeitleiste von ${esc(p.n)} (${n})</h3>`+h;
+}
+function score(){
+ return `<h3 style="margin-top:20px">Stand</h3>`+S.players.map(p=>`<p style="margin:2px 0">${esc(p.n)}: ${p.tl.length} Karten${p.tokens?`, ${p.tokens} Token`:""}</p>`).join("");
+}
+const IMP = {list:null,aud:{}};
+async function importFiles(inp){
+ const msg = document.getElementById("impmsg"); let list = IMP.list; const aud = IMP.aud;
+ for(const f of inp.files){
+  if(/\.json$/i.test(f.name)){ try{ list = IMP.list = JSON.parse(await f.text()); }catch(e){} }
+  else { const m = f.name.match(/^(\d+)(?:_(\d+))?\.(mp3|m4a|wav|ogg)$/i); if(m){ const k = +m[1]; (aud[k] = aud[k] || {})[m[2] ? +m[2]-1 : 0] = await f.arrayBuffer(); } }
+ }
+ if(!Array.isArray(list)){ msg.textContent = "Bitte auch die Datei stuecke.json auswählen."; return; }
+ const np = {};
+ list.forEach(s=>{ if(aud[s.nr]) np[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,a:true,raws:Object.keys(aud[s.nr]).sort((x,y)=>x-y).map(i=>aud[s.nr][i]),bufs:[]}; });
+ const n = Object.keys(np).length;
+ if(n<1){ msg.textContent = "Bisher "+Object.keys(aud).length+" Audiodateien erkannt, davon passend zur Liste: "+n+". Wähle weitere Dateien aus (Dateiname = Nummer, z. B. 7.mp3)."; return; }
+ for(const k in PIECES) delete PIECES[k];
+ Object.assign(PIECES,np);
+ msg.textContent = "Testmodus aktiv: Es kommen nur die "+n+" Stücke mit Audio ins Spiel ("+Object.keys(aud).length+" Audiodateien erkannt). Für 2 Mitspieler brauchst du mindestens 3 Stücke. Nach dem Neuladen der Seite musst du die Dateien erneut auswählen.";
+}
+let AC = null, SRC = null;
+function stopA(){ try{ if(SRC) SRC.stop(); }catch(e){} SRC = null; }
+async function playA(wechsel){
+ const P = PIECES[S.active], box = document.getElementById('yt');
+ try{
+  AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+  const ready = AC.resume();
+  stopA();
+  box.innerHTML = '<p class="note">Lade\u2026</p>';
+  await ready;
+  const nV = P.n || P.raws.length;
+  if(P.cur===undefined) P.cur = Math.floor(Math.random()*nV); else if(wechsel) P.cur = (P.cur+1)%nV;
+  if(!P.bufs[P.cur]){
+   if(!P.raws[P.cur]) P.raws[P.cur] = await (await fetch(P.urls[P.cur])).arrayBuffer();
+   P.bufs[P.cur] = await new Promise((ok,err)=>AC.decodeAudioData(P.raws[P.cur].slice(0),ok,err));
+  }
+  stopA();
+  SRC = AC.createBufferSource(); SRC.buffer = P.bufs[P.cur]; SRC.connect(AC.destination); SRC.start();
+  box.innerHTML = '<div class="row"><button class="pri" id="pb" onclick="pauseA()">\u23f8 Pause</button><button onclick="playA()">\u21ba Von vorn</button>'+((P.n||P.raws.length)>1&&S.varOpt?'<button onclick="playA(true)">Andere Version</button>':'')+'</div>';
+ }catch(e){
+  box.innerHTML = '<p class="bad">Die Datei konnte nicht abgespielt werden ('+((e&&e.message)||'Format?')+').</p><button class="pri big" onclick="playA()">Nochmal versuchen</button>';
+ }
+}
+function pauseA(){
+ if(!AC) return; const b = document.getElementById('pb');
+ if(AC.state==='running'){ AC.suspend(); if(b) b.textContent = '\u25b6 Weiter'; }
+ else { AC.resume(); if(b) b.textContent = '\u23f8 Pause'; }
+}
+function ytInfo(v){const m=String(v).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})|^([\w-]{11})$/);const t=String(v).match(/[?&](?:t|start)=(\d+)/);return {id:m&&(m[1]||m[2]),s:t?+t[1]:0};}
+function playYt(){
+ const P = PIECES[S.active], i = ytInfo(P.v); if(!i.id) return;
+ let u = "https://www.youtube-nocookie.com/embed/"+i.id+"?autoplay=1&playsinline=1&rel=0&modestbranding=1&start="+(P.s!=null?P.s:i.s);
+ if(P.e) u += "&end="+P.e;
+ document.getElementById("yt").innerHTML = `<div class="ytw"><iframe src="${u}" allow="autoplay; encrypted-media" allowfullscreen title="Musik"></iframe><div class="cover">&#9834;</div></div><p class="note">Unten in der Leiste kannst du pausieren oder zurückspulen.</p>`;
+}
+function rnd(){ if(!S.deck.length) return; S.active = S.deck[Math.floor(Math.random()*S.deck.length)]; S.pick=null; save(); render(); }
+function reveal(){
+ const p = S.players[S.cur], y = PIECES[S.active].y; let ok;
+ if(S.mode==="epoche") ok = S.pick===epochOf(y);
+ else { const a = PIECES[p.tl[S.pick-1]], b = PIECES[p.tl[S.pick]]; ok = (!a||a.y<=y) && (!b||y<=b.y); }
+ S.res = {ok}; S.revealed = true; save(); render();
+}
+function next(){
+ const p = S.players[S.cur], id = S.active;
+ const x1 = document.getElementById("x1"), x2 = document.getElementById("x2");
+ if(x1&&x1.checked) p.tokens++; if(x2&&x2.checked) p.tokens++;
+ if(S.res.ok){ p.tl.push(id); p.tl.sort((a,b)=>PIECES[a].y-PIECES[b].y); }
+ stopA(); S.deck = S.deck.filter(d=>d!==id);
+ S.active = null; S.pick = null; S.revealed = false;
+ if(p.tl.length>=S.target){ S.winner = S.cur; }
+ else S.cur = (S.cur+1)%S.players.length;
+ history.replaceState(null,"",location.pathname);
+ save(); render();
+}
+function winner(){
+ const p = S.players[S.winner];
+ $(`<h1>${esc(p.n)} gewinnt!</h1><p>${p.tl.length} Stücke in der richtigen Reihenfolge.</p>${tl(p,false)}${score()}<button class="pri big" onclick="S.phase='setup';save();render()">Neues Spiel</button>`);
+}
+// Gehostete Version: Liste und Audio liegen neben dieser Datei (stuecke.json, audio/<Nr>.mp3)
+(async function(){
+ try{
+  const r = await fetch("stuecke.json",{cache:"no-cache"});
+  if(r.ok){
+   const l = await r.json();
+   if(Array.isArray(l) && l.length){
+    for(const k in PIECES) delete PIECES[k];
+    l.forEach(s=>{ const n = s.varianten||1;
+     PIECES[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,a:true,n,urls:Array.from({length:n},(_,i)=>"audio/"+s.nr+(i?"_"+(i+1):"")+".mp3"),raws:[],bufs:[]}; });
+   }
+  }
+ }catch(e){}
+ guardState(); render(); checkHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+[
+ {
+  "nr": 2,
+  "komponist": "Pachelbel",
+  "werk": "Kanon in D",
+  "jahr": 1680,
+  "varianten": 1
+ },
+ {
+  "nr": 7,
+  "komponist": "Händel",
+  "werk": "Wassermusik",
+  "jahr": 1717,
+  "varianten": 1
+ },
+ {
+  "nr": 11,
+  "komponist": "Vivaldi",
+  "werk": "Die vier Jahreszeiten",
+  "jahr": 1725,
+  "varianten": 4
+ },
+ {
+  "nr": 15,
+  "komponist": "Bach",
+  "werk": "Weihnachtsoratorium",
+  "jahr": 1734,
+  "varianten": 2
+ },
+ {
+  "nr": 20,
+  "komponist": "Händel",
+  "werk": "Feuerwerksmusik",
+  "jahr": 1749,
+  "varianten": 3
+ },
+ {
+  "nr": 22,
+  "komponist": "Mozart",
+  "werk": "Türkischer Marsch",
+  "jahr": 1783,
+  "varianten": 1
+ },
+ {
+  "nr": 43,
+  "komponist": "Rossini",
+  "werk": "Der Barbier von Sevilla, Ouvertüre",
+  "jahr": 1816,
+  "varianten": 2
+ },
+ {
+  "nr": 51,
+  "komponist": "Rossini",
+  "werk": "Wilhelm Tell, Ouvertüre",
+  "jahr": 1829,
+  "varianten": 1
+ },
+ {
+  "nr": 123,
+  "komponist": "Strawinsky",
+  "werk": "Le sacre du printemps",
+  "jahr": 1913,
+  "varianten": 1
+ },
+ {
+  "nr": 133,
+  "komponist": "Orff",
+  "werk": "Carmina Burana, O Fortuna",
+  "jahr": 1936,
+  "varianten": 1
+ },
+ {
+  "nr": 146,
+  "komponist": "Bartók",
+  "werk": "Konzert für Orchester",
+  "jahr": 1943,
+  "varianten": 1
+ },
+ {
+  "nr": 167,
+  "komponist": "Jenkins",
+  "werk": "Palladio",
+  "jahr": 1995,
+  "varianten": 1
+ },
+ {
+  "nr": 171,
+  "komponist": "Einaudi",
+  "werk": "Una Mattina",
+  "jahr": 2004,
+  "varianten": 1
+ },
+ {
+  "nr": 182,
+  "komponist": "Williams",
+  "werk": "Schindler's List, Theme",
+  "jahr": 1993,
+  "varianten": 1
+ },
+ {
+  "nr": 209,
+  "komponist": "Williams",
+  "werk": "Harry Potter, Hedwig's Theme",
+  "jahr": 2001,
+  "varianten": 3
+ },
+ {
+  "nr": 234,
+  "komponist": "Tschaikowsky",
+  "werk": "Nussknacker",
+  "jahr": 1892,
+  "varianten": 4
+ },
+ {
+  "nr": 238,
+  "komponist": "Schubert",
+  "werk": "Sinfonie Nr. 5 B-Dur",
+  "jahr": 1816,
+  "varianten": 4
+ },
+ {
+  "nr": 239,
+  "komponist": "Mendelssohn",
+  "werk": "Sinfonie Nr. 5 „Reformation“",
+  "jahr": 1830,
+  "varianten": 4
+ }
+]

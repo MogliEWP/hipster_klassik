@@ -23,7 +23,7 @@ button.pri{background:var(--vel);color:var(--velt)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 button.big{width:100%;margin-top:10px;font-size:1.1rem}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 40%}
-input[type=text]{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);margin-bottom:8px}
+input[type=text],input[type=password]{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);margin-bottom:8px}
 .opt{display:block;border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--surf);cursor:pointer}
 .opt input{margin-right:10px;accent-color:var(--vel)}
 .opt.sel{border-color:var(--vel)}
@@ -204,7 +204,7 @@ async function playA(wechsel){
   const nV = P.n || P.raws.length;
   if(P.cur===undefined) P.cur = Math.floor(Math.random()*nV); else if(wechsel) P.cur = (P.cur+1)%nV;
   if(!P.bufs[P.cur]){
-   if(!P.raws[P.cur]) P.raws[P.cur] = await (await fetch(P.urls[P.cur])).arrayBuffer();
+   if(!P.raws[P.cur]) P.raws[P.cur] = await fetchAudio(P,P.cur);
    P.bufs[P.cur] = await new Promise((ok,err)=>AC.decodeAudioData(P.raws[P.cur].slice(0),ok,err));
   }
   stopA();
@@ -249,6 +249,47 @@ function winner(){
  const p = S.players[S.winner];
  $(`<h1>${esc(p.n)} gewinnt!</h1><p>${p.tl.length} Stücke in der richtigen Reihenfolge.</p>${tl(p,false)}${score()}<button class="pri big" onclick="S.phase='setup';save();render()">Neues Spiel</button>`);
 }
+// ---------- Privater Audiospeicher (Supabase), nur aktiv wenn config.json existiert ----------
+let CFG = null, SES = null; const SK = "klassik-sb-session";
+function sesSave(j){ SES = {at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000}; try{ localStorage.setItem(SK,JSON.stringify(SES)); }catch(e){} }
+async function sbToken(){
+ let s = SES; if(!s){ try{ s = JSON.parse(localStorage.getItem(SK)); }catch(e){} }
+ if(!s) return null;
+ if(s.exp - Date.now() > 60000){ SES = s; return s.at; }
+ try{
+  const r = await fetch(CFG.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.rt})});
+  if(r.ok){ sesSave(await r.json()); return SES.at; }
+ }catch(e){}
+ SES = null; try{ localStorage.removeItem(SK); }catch(e){}
+ return null;
+}
+async function sbLogin(email,pw){
+ try{
+  const r = await fetch(CFG.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pw})});
+  if(!r.ok) return false; sesSave(await r.json()); return true;
+ }catch(e){ return false; }
+}
+function loginScreen(msg){
+ $(`<header class="hero"><h1>Klassik-Zeitreise</h1><p>Bitte einmal anmelden.</p></header>
+ <input type="text" id="em" placeholder="E-Mail" autocomplete="username" inputmode="email" autocapitalize="none" aria-label="E-Mail">
+ <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" aria-label="Passwort">
+ <p class="bad" id="lm">${msg||""}</p><button class="pri big" onclick="doLogin()">Anmelden</button>`);
+}
+async function doLogin(){
+ const ok = await sbLogin(document.getElementById("em").value.trim(), document.getElementById("pw").value);
+ if(ok){ guardState(); render(); checkHash(); } else document.getElementById("lm").textContent = "Anmeldung fehlgeschlagen. Bitte E-Mail und Passwort prüfen.";
+}
+async function fetchAudio(P,i){
+ if(CFG){
+  const t = await sbToken();
+  if(!t){ loginScreen("Bitte erneut anmelden."); throw new Error("Anmeldung nötig"); }
+  const r = await fetch(CFG.url+"/storage/v1/object/authenticated/"+CFG.bucket+"/"+P.files[i],{headers:{Authorization:"Bearer "+t,apikey:CFG.key}});
+  if(!r.ok) throw new Error("Datei nicht ladbar, Code "+r.status);
+  return r.arrayBuffer();
+ }
+ const r = await fetch(P.urls[i]); if(!r.ok) throw new Error("Datei nicht ladbar, Code "+r.status);
+ return r.arrayBuffer();
+}
 // Gehostete Version: Liste und Audio liegen neben dieser Datei (stuecke.json, audio/<Nr>.mp3)
 (async function(){
  try{
@@ -258,10 +299,21 @@ function winner(){
    if(Array.isArray(l) && l.length){
     for(const k in PIECES) delete PIECES[k];
     l.forEach(s=>{ const n = s.varianten||1;
-     PIECES[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,a:true,n,urls:Array.from({length:n},(_,i)=>"audio/"+s.nr+(i?"_"+(i+1):"")+".mp3"),raws:[],bufs:[]}; });
+     PIECES[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,a:true,n,urls:Array.from({length:n},(_,i)=>"audio/"+s.nr+(i?"_"+(i+1):"")+".mp3"),files:Array.from({length:n},(_,i)=>s.nr+(i?"_"+(i+1):"")+".mp3"),raws:[],bufs:[]}; });
    }
   }
  }catch(e){}
+ let rc = null; try{ rc = await fetch("config.json",{cache:"no-cache"}); }catch(e){}
+ if(rc && rc.ok){
+  const txt = (await rc.text()).trim();
+  if(txt.startsWith("{")){
+   let c = null; try{ c = JSON.parse(txt); }catch(e){}
+   if(!c || !c.url || !c.key){ $(`<h2>Die Datei config.json ist fehlerhaft.</h2><p>Sie muss mit geraden Anführungszeichen (") geschrieben sein, nicht mit typografischen. Bitte lege sie noch einmal als reinen Text an und lade sie neu hoch.</p>`); return; }
+   if(/DEIN-/.test(c.url+c.key)){ $(`<h2>In config.json fehlen noch die Zugangsdaten.</h2><p>Trage die Projekt-URL und den öffentlichen Schlüssel ein und lade die Datei neu hoch.</p>`); return; }
+   CFG = {url:String(c.url).replace(/\/$/,""),key:c.key,bucket:c.bucket||"audio"};
+  }
+ }
+ if(CFG && !(await sbToken())){ loginScreen(); return; }
  guardState(); render(); checkHash();
 })();
 </script>

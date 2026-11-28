@@ -125,10 +125,14 @@ window.addEventListener("hashchange",checkHash);
 // ---------- Ansichten ----------
 // ---------- Kartenspiel: echte Karten mit NFC-Tag, der Bildschirm spielt nur ab und löst auf ----------
 function spielerFelder(){ return S.names.map((n,i)=>`<input type="text" value="${esc(n)}" aria-label="Spieler ${i+1}" oninput="S.names[${i}]=this.value">`).join(""); }
+function modusWahl(){
+ return Object.entries(MODES).map(([k,m])=>`<label class="opt ${S.mode===k?"sel":""}"><input type="radio" name="m" ${S.mode===k?"checked":""} onchange="S.mode='${k}';save();setup()"><b>${m.n}</b><br><span class="mute">${m.d}</span></label>`).join("");
+}
 function kartenSetup(){
  $(`<header class="hero"><h1>Klassik-Zeitreise</h1><p>Das Kartenspiel: Karte ziehen, Musik hören, in die Zeitleiste legen.</p></header>
  <h2>Mitspieler</h2>${spielerFelder()}
  <div class="row"><button onclick="S.names.length<6&&S.names.push('');setup()">Mitspieler hinzufügen</button><button onclick="S.names.length>1&&S.names.pop();setup()">Letzten entfernen</button></div>
+ <h2 style="margin-top:20px">Modus</h2>${modusWahl()}
  <h2 style="margin-top:20px">Einstellungen</h2><label class="opt ${S.varOpt?"sel":""}"><input type="checkbox" ${S.varOpt?"checked":""} onchange="S.varOpt=this.checked;save();setup()"><b>Andere Version anhören</b><br><span class="mute">Bei Stücken mit mehreren Aufnahmen gibt es einen Knopf zum Wechseln.</span></label>
  <button class="pri big" onclick="startKarten()">Spiel starten</button>
  <p style="margin-top:28px"><button onclick="S.ui='test';save();setup()">Bildschirm-Testmodus (alte Ansicht)</button></p>`);
@@ -136,13 +140,23 @@ function kartenSetup(){
 function startKarten(){
  const names = S.names.map(n=>n.trim()).filter(Boolean); if(!names.length) names.push("Spieler");
  S.players = names.map(n=>({n,tl:[],tokens:0})); S.cur = 0; S.active = null; S.revealed = false; S.pick = null; S.winner = null; S.ce = false;
+ S.start = names.length; S.x1 = false; S.x2 = false;
  S.phase = "karten"; save();
  if(!checkHash()) render();
 }
+function tokensVergeben(){
+ const p = S.players && S.players[S.cur]; if(!p) return;
+ if(S.x1) p.tokens++; if(S.x2) p.tokens++;
+ S.x1 = false; S.x2 = false;
+}
+function zugEnde(){
+ if(S.start>0) S.start--; else tokensVergeben();
+ S.cur = (S.cur+1)%S.players.length;
+}
 function kartenHash(id){
  if(!id || !PIECES[id] || S.active===id) return false;
- if(S.active && S.revealed) S.cur = (S.cur+1)%S.players.length;
- S.active = id; S.revealed = false; S.ce = false; PIECES[id].cur = undefined;
+ if(S.active && S.revealed) zugEnde();
+ S.active = id; S.revealed = S.start>0; S.ce = false; PIECES[id].cur = undefined;
  save(); render(); vorladen(id); return true;
 }
 function vorladen(id){
@@ -156,17 +170,30 @@ function kartenManuell(){
 }
 function kartenZufall(){ const ids = Object.keys(PIECES); kartenHash(+ids[Math.floor(Math.random()*ids.length)]); }
 function kartenNext(){
- stopA(); S.cur = (S.cur+1)%S.players.length; S.active = null; S.revealed = false;
+ stopA(); zugEnde(); S.active = null; S.revealed = false;
  try{ history.replaceState(null,"",location.pathname); }catch(e){}
  save(); render();
 }
+function wiedergabeHtml(P){
+ return P.a ? `<div id="yt"><button class="pri big" onclick="playA()">▶ Abspielen</button></div>`
+  : P.v ? `<div id="yt"><button class="pri big" onclick="playYt()">▶ Abspielen</button></div>`
+  : `<p class="note">Zu dieser Karte gibt es noch keine Aufnahme.</p>`;
+}
+const RATETEXT = {
+ normal:"Lege die Karte mit der Musikseite nach oben an die Stelle in deiner Zeitleiste, wo sie deiner Meinung nach hingehört.",
+ experte:"Lege die Karte an die richtige Stelle deiner Zeitleiste und nenne Komponist und Werk.",
+ profi:"Lege die Karte an die richtige Stelle deiner Zeitleiste und nenne Komponist, Werk und das Jahr (auf 5 Jahre genau).",
+ epoche:"Nenne die Epoche: Barock, Klassik, Romantik oder Moderne."
+};
 function karten(){
- const p = S.players[S.cur];
- const kopf = `<div class="bar"><h2 style="margin:0">${esc(p.n)} ist dran</h2><span class="mute">Kartenspiel</span></div>`;
+ const p = S.players[S.cur], st = S.start>0, tokenModus = S.mode==="experte"||S.mode==="profi";
+ const kopf = `<div class="bar"><h2 style="margin:0">${esc(p.n)} ist dran</h2><span class="mute">${st?"Startkarte":MODES[S.mode].n}</span></div>`;
  if(S.active==null){
-  $(kopf+`<div class="nfc" aria-hidden="true">&#9834;</div>
-  <h2 style="text-align:center">Ziehe eine Karte vom Stapel</h2>
-  <p style="text-align:center">Halte sie an die Oberkante der Rückseite deines Handys, bis die Seite mit der Musik erscheint.</p>
+  const text = st
+   ? `<h2 style="text-align:center">Startkarte ziehen</h2><p style="text-align:center">Ziehe deine Startkarte vom Stapel und halte sie an die Oberkante der Rückseite deines Handys. Du musst noch nichts raten: Lege die Karte danach offen vor dich hin.</p>`
+   : `<h2 style="text-align:center">Ziehe eine Karte vom Stapel</h2><p style="text-align:center">Halte sie an die Oberkante der Rückseite deines Handys, bis die Seite mit der Musik erscheint.</p>`;
+  const tok = tokenModus && !st ? `<p class="note" style="text-align:center">Token: ${S.players.map(q=>esc(q.n)+" "+q.tokens).join(" · ")}</p>` : "";
+  $(kopf+`<div class="nfc" aria-hidden="true">&#9834;</div>${text}${tok}
   <details style="margin-top:24px"><summary class="mute">Karte funktioniert nicht?</summary>
    <p class="note">Gib die Kartennummer ein oder ziehe zum Testen eine zufällige Karte.</p>
    <input type="text" id="knr" inputmode="numeric" placeholder="Kartennummer" aria-label="Kartennummer"><p class="bad" id="kmsg"></p>
@@ -175,16 +202,28 @@ function karten(){
   return;
  }
  const id = S.active, P = PIECES[id];
+ if(st){
+  $(kopf+`<div class="res"><h3>Deine Startkarte</h3>${cardHtml(id)}</div>
+  <p>Lege die Karte offen vor dich hin, sie ist der Anfang deiner Zeitleiste. Du kannst das Stück gern kurz anhören.</p>
+  <div class="play">${wiedergabeHtml(P)}</div>
+  <button class="pri big" onclick="kartenNext()">${S.start===1?"Spiel beginnen":"Weiter zum nächsten Spieler"}</button>`);
+  return;
+ }
  if(!S.revealed){
-  const wiedergabe = P.a ? `<div id="yt"><button class="pri big" onclick="playA()">\u25b6 Abspielen</button></div>` : P.v ? `<div id="yt"><button class="pri big" onclick="playYt()">\u25b6 Abspielen</button></div>` : `<p class="note">Zu dieser Karte gibt es noch keine Aufnahme.</p>`;
-  $(kopf+`<div class="play"><h3>Welches Stück ist das?</h3>${wiedergabe}</div>
-  <p>Lege die Karte mit der Musikseite nach oben an die Stelle in deiner Zeitleiste, wo sie deiner Meinung nach hingehört. Dann tippe auf „Auflösen“.</p>
+  $(kopf+`<div class="play"><h3>Welches Stück ist das?</h3>${wiedergabeHtml(P)}</div>
+  <p>${RATETEXT[S.mode]||RATETEXT.normal} Dann tippe auf „Auflösen“.</p>
   <button class="pri big" onclick="S.revealed=true;save();render()">Auflösen</button>`);
   return;
  }
+ const extras = tokenModus
+  ? `<h3>Zusatzpunkte für ${esc(p.n)}</h3><label class="opt"><input type="checkbox" ${S.x1?"checked":""} onchange="S.x1=this.checked;save()">Komponist und Werk genannt</label>${S.mode==="profi"?`<label class="opt"><input type="checkbox" ${S.x2?"checked":""} onchange="S.x2=this.checked;save()">Jahr auf 5 Jahre genau</label>`:""}`
+  : "";
+ const prüf = S.mode==="epoche"
+  ? "Habt ihr die Epoche richtig genannt?"
+  : "Dreht die Karte um und prüft gemeinsam, ob sie richtig liegt. Wenn ja, bleibt sie in der Zeitleiste, sonst kommt sie auf den Ablagestapel.";
  $(kopf+`<div class="res"><h3>Auflösung</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P.y)}</p></div>
-  ${SRC?`<button id="pb" onclick="pauseA()">\u23f8 Pause</button>`:""}
-  <p>Dreht die Karte um und prüft gemeinsam, ob sie richtig liegt. Wenn ja, bleibt sie in der Zeitleiste, sonst kommt sie auf den Ablagestapel.</p>
+  ${SRC?`<button id="pb" onclick="pauseA()">⏸ Pause</button>`:""}
+  <p>${prüf}</p>${extras}
   <button class="pri big" onclick="kartenNext()">Nächste Karte</button>`);
 }
 function render(){

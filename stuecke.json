@@ -14,6 +14,13 @@
   "varianten": 1
  },
  {
+  "nr": 9,
+  "komponist": "Bach",
+  "werk": "Brandenburgisches Konzert Nr. 3",
+  "jahr": 1721,
+  "varianten": 2
+ },
+ {
   "nr": 11,
   "komponist": "Vivaldi",
   "werk": "Die vier Jahreszeiten",
@@ -42,11 +49,53 @@
   "varianten": 1
  },
  {
+  "nr": 25,
+  "komponist": "Mozart",
+  "werk": "Eine kleine Nachtmusik",
+  "jahr": 1787,
+  "varianten": 4
+ },
+ {
+  "nr": 31,
+  "komponist": "Mozart",
+  "werk": "Requiem, Lacrimosa",
+  "jahr": 1791,
+  "varianten": 1
+ },
+ {
+  "nr": 35,
+  "komponist": "Beethoven",
+  "werk": "Mondscheinsonate",
+  "jahr": 1801,
+  "varianten": 3
+ },
+ {
+  "nr": 40,
+  "komponist": "Beethoven",
+  "werk": "Für Elise",
+  "jahr": 1810,
+  "varianten": 1
+ },
+ {
+  "nr": 42,
+  "komponist": "Schubert",
+  "werk": "Der Erlkönig",
+  "jahr": 1815,
+  "varianten": 1
+ },
+ {
   "nr": 43,
   "komponist": "Rossini",
   "werk": "Der Barbier von Sevilla, Ouvertüre",
   "jahr": 1816,
   "varianten": 2
+ },
+ {
+  "nr": 46,
+  "komponist": "Weber",
+  "werk": "Der Freischütz, Ouvertüre",
+  "jahr": 1821,
+  "varianten": 1
  },
  {
   "nr": 51,
@@ -56,11 +105,88 @@
   "varianten": 1
  },
  {
+  "nr": 55,
+  "komponist": "Chopin",
+  "werk": "Nocturne Es-Dur op. 9 Nr. 2",
+  "jahr": 1832,
+  "varianten": 1
+ },
+ {
+  "nr": 58,
+  "komponist": "Mendelssohn",
+  "werk": "Sommernachtstraum, Hochzeitsmarsch",
+  "jahr": 1842,
+  "varianten": 1
+ },
+ {
+  "nr": 72,
+  "komponist": "Wagner",
+  "werk": "Walkürenritt",
+  "jahr": 1856,
+  "varianten": 1
+ },
+ {
+  "nr": 75,
+  "komponist": "Strauß Sohn",
+  "werk": "An der schönen blauen Donau",
+  "jahr": 1867,
+  "varianten": 2
+ },
+ {
+  "nr": 78,
+  "komponist": "Brahms",
+  "werk": "Ungarischer Tanz Nr. 5",
+  "jahr": 1869,
+  "varianten": 1
+ },
+ {
+  "nr": 82,
+  "komponist": "Saint-Saëns",
+  "werk": "Danse macabre",
+  "jahr": 1874,
+  "varianten": 1
+ },
+ {
+  "nr": 96,
+  "komponist": "Saint-Saëns",
+  "werk": "Karneval der Tiere",
+  "jahr": 1886,
+  "varianten": 5
+ },
+ {
+  "nr": 107,
+  "komponist": "Dvořák",
+  "werk": "Sinfonie Nr. 9 „Aus der Neuen Welt“",
+  "jahr": 1893,
+  "varianten": 4
+ },
+ {
+  "nr": 117,
+  "komponist": "Rimski-Korsakow",
+  "werk": "Hummelflug",
+  "jahr": 1900,
+  "varianten": 1
+ },
+ {
   "nr": 123,
   "komponist": "Strawinsky",
   "werk": "Le sacre du printemps",
   "jahr": 1913,
   "varianten": 1
+ },
+ {
+  "nr": 126,
+  "komponist": "Holst",
+  "werk": "Die Planeten, Jupiter",
+  "jahr": 1916,
+  "varianten": 3
+ },
+ {
+  "nr": 130,
+  "komponist": "Ravel",
+  "werk": "Boléro",
+  "jahr": 1928,
+  "varianten": 2
  },
  {
   "nr": 133,
@@ -91,9 +217,51 @@
   "varianten": 1
  },
  {
+  "nr": 176,
+  "komponist": "Einaudi",
+  "werk": "Experience",
+  "jahr": 2013,
+  "varianten": 1
+ },
+ {
+  "nr": 180,
+  "komponist": "Williams",
+  "werk": "Star Wars, Main Theme",
+  "jahr": 1977,
+  "varianten": 1
+ },
+ {
+  "nr": 181,
+  "komponist": "Morricone",
+  "werk": "Gabriel's Oboe aus The Mission",
+  "jahr": 1986,
+  "varianten": 1
+ },
+ {
   "nr": 182,
   "komponist": "Williams",
   "werk": "Schindler's List, Theme",
+  "jahr": 1993,
+  "varianten": 1
+ },
+ {
+  "nr": 183,
+  "komponist": "Zimmer",
+  "werk": "Time aus Inception",
+  "jahr": 2010,
+  "varianten": 1
+ },
+ {
+  "nr": 196,
+  "komponist": "Williams",
+  "werk": "E.T., Flying Theme",
+  "jahr": 1982,
+  "varianten": 1
+ },
+ {
+  "nr": 204,
+  "komponist": "Williams",
+  "werk": "Jurassic Park, Theme",
   "jahr": 1993,
   "varianten": 1
  },
@@ -103,6 +271,34 @@
   "werk": "Harry Potter, Hedwig's Theme",
   "jahr": 2001,
   "varianten": 3
+ },
+ {
+  "nr": 213,
+  "komponist": "Badelt",
+  "werk": "Fluch der Karibik, He's a Pirate",
+  "jahr": 2003,
+  "varianten": 1
+ },
+ {
+  "nr": 215,
+  "komponist": "Djawadi",
+  "werk": "Game of Thrones, Main Title",
+  "jahr": 2011,
+  "varianten": 2
+ },
+ {
+  "nr": 216,
+  "komponist": "Zimmer",
+  "werk": "Interstellar, Cornfield Chase",
+  "jahr": 2014,
+  "varianten": 1
+ },
+ {
+  "nr": 224,
+  "komponist": "Mozart",
+  "werk": "Die Zauberflöte, Ouvertüre",
+  "jahr": 1791,
+  "varianten": 2
  },
  {
   "nr": 234,
@@ -124,5 +320,12 @@
   "werk": "Sinfonie Nr. 5 „Reformation“",
   "jahr": 1830,
   "varianten": 4
+ },
+ {
+  "nr": 241,
+  "komponist": "Vaughan Williams",
+  "werk": "English Folk Song Suite",
+  "jahr": 1923,
+  "varianten": 3
  }
 ]

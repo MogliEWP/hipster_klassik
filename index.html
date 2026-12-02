@@ -106,8 +106,10 @@ function startGame(){
  const names = S.names.map(n=>n.trim()).filter(Boolean);
  if(Object.keys(PIECES).length < names.length+1){ const m = document.getElementById("impmsg"); if(m) m.textContent = "Zu wenige Stücke ("+Object.keys(PIECES).length+"): Für "+names.length+" Mitspieler braucht es mindestens "+(names.length+1)+"."; return; }
  const ids = Object.keys(PIECES).map(Number).sort(()=>Math.random()-.5);
- S.players = names.map(n=>({n, tl:[ids.pop()], tokens:0}));
- S.deck = ids; S.cur = 0; S.active = null; S.pick = null; S.revealed = false;
+ const smart = S.stil==="smart";
+ S.players = names.map(n=>({n, tl:smart?[]:[ids.pop()], tokens:0}));
+ S.deck = ids; S.cur = 0; S.active = null; S.pick = null; S.revealed = false; S.msg = null;
+ S.start = smart ? names.length : 0; S.gx1 = false; S.gx2 = false;
  S.phase = "game"; S.winner = null; save();
  if(!checkHash()) render();
 }
@@ -115,8 +117,9 @@ function used(id){ return !S.deck.includes(id); }
 function checkHash(){
  const id = parseInt(location.hash.replace("#",""),10);
  if(S.phase==="karten") return kartenHash(id);
- if(S.phase!=="game" || !id || !PIECES[id] || S.active===id) return false;
- if(S.revealed) return false;
+ if(S.phase!=="game" || S.stil==="digital" || !id || !PIECES[id] || S.active===id || S.winner!=null) return false;
+ if(S.active && S.revealed){ next(); if(S.winner!=null) return true; }
+ else if(S.start>0 && S.active){ startkarteWeiter(); }
  if(used(id)){ S.msg = "Karte "+id+" wurde schon gespielt."; render(); return true; }
  S.active = id; S.pick = null; S.msg = null; save(); render(); return true;
 }
@@ -131,15 +134,6 @@ function zielWahl(){
 }
 function modusWahl(){
  return Object.entries(MODES_K).map(([k,m])=>`<label class="opt ${S.mode===k?"sel":""}"><input type="radio" name="m" ${S.mode===k?"checked":""} onchange="S.mode='${k}';save();setup()"><b>${m.n}</b><br><span class="mute">${m.d}</span></label>`).join("");
-}
-function kartenSetup(){
- $(`<header class="hero"><h1>Klassik-Zeitreise</h1><p>Das Kartenspiel: Karte ziehen, Musik hören, in die Zeitleiste legen.</p></header>
- <h2>Mitspieler</h2>${spielerFelder()}
- <div class="row"><button onclick="S.names.length<6&&S.names.push('');setup()">Mitspieler hinzufügen</button><button onclick="S.names.length>1&&S.names.pop();setup()">Letzten entfernen</button></div>
- <h2 style="margin-top:20px">Modus</h2>${modusWahl()}${S.mode==="haeppchen"?zielWahl():""}
- <h2 style="margin-top:20px">Einstellungen</h2><label class="opt ${S.varOpt?"sel":""}"><input type="checkbox" ${S.varOpt?"checked":""} onchange="S.varOpt=this.checked;save();setup()"><b>Andere Version anhören</b><br><span class="mute">Bei Stücken mit mehreren Aufnahmen gibt es einen Knopf zum Wechseln.</span></label>
- <button class="pri big" onclick="startKarten()">Spiel starten</button>
- <p style="margin-top:28px"><button onclick="S.ui='test';if(S.mode==='haeppchen')S.mode='normal';save();setup()">Bildschirm-Testmodus (alte Ansicht)</button></p>`);
 }
 function startKarten(){
  const names = S.names.map(n=>n.trim()).filter(Boolean); if(!names.length) names.push("Spieler");
@@ -292,34 +286,53 @@ function render(){
  if(S.winner!=null) return winner();
  game();
 }
+const STILE = {
+ klassisch:{n:"Klassisch",d:"Mit echten Karten. Die App spielt die Stücke ab und löst auf. Zeitleisten und Punkte hast du selbst im Blick."},
+ smart:{n:"Smart",d:"Mit echten Karten. Du scannst die Karte und ordnest sie in der App ein. Die App zählt Punkte und erkennt das Spielende."},
+ digital:{n:"Digital",d:"Ohne Karten. Alles läuft in der App, die Stücke werden zufällig gezogen."}
+};
 function setup(){
- if(S.ui!=="test") return kartenSetup();
- const rows = S.names.map((n,i)=>`<input type="text" value="${esc(n)}" aria-label="Spieler ${i+1}" oninput="S.names[${i}]=this.value">`).join("");
- const modes = Object.entries(MODES).map(([k,m])=>`<label class="opt ${S.mode===k?"sel":""}"><input type="radio" name="m" ${S.mode===k?"checked":""} onchange="S.mode='${k}';setup()"><b>${m.n}</b><br><span class="mute">${m.d}</span></label>`).join("");
- $(`<header class="hero"><h1>Klassik-Zeitreise</h1><p>Hören, einordnen, gewinnen: Wer zuerst ${S.target} Stücke richtig in der Zeitleiste hat, siegt.</p></header>
- <button onclick="S.ui='karten';save();setup()">← Zur Kartenansicht</button>
- <h2 style="margin-top:16px">Mitspieler</h2>${rows}
+ const stil = S.stil || "klassisch";
+ const stilWahl = Object.entries(STILE).map(([k,m])=>`<label class="opt ${stil===k?"sel":""}"><input type="radio" name="st" ${stil===k?"checked":""} onchange="S.stil='${k}';if(S.stil!=='klassisch'&&S.mode==='haeppchen')S.mode='normal';save();setup()"><b>${m.n}</b><br><span class="mute">${m.d}</span></label>`).join("");
+ const modi = Object.entries(stil==="klassisch"?MODES_K:MODES).map(([k,m])=>`<label class="opt ${S.mode===k?"sel":""}"><input type="radio" name="m" ${S.mode===k?"checked":""} onchange="S.mode='${k}';save();setup()"><b>${m.n}</b><br><span class="mute">${m.d}</span></label>`).join("");
+ const ziel = stil==="klassisch" ? (S.mode==="haeppchen"?zielWahl():"") : `<h2 style="margin-top:20px">Siegziel</h2><div class="row">${[5,8,10].map(n=>`<button class="${S.target===n?"pri":""}" onclick="S.target=${n};save();setup()">${n} Karten</button>`).join("")}</div>`;
+ $(`<header class="hero"><h1>Klassik-Zeitreise</h1><p>Hören, einordnen, gewinnen.</p></header>
+ <h2>Spielweise</h2>${stilWahl}
+ <h2 style="margin-top:20px">Mitspieler</h2>${spielerFelder()}
  <div class="row"><button onclick="S.names.length<6&&S.names.push('');setup()">Mitspieler hinzufügen</button><button onclick="S.names.length>1&&S.names.pop();setup()">Letzten entfernen</button></div>
- <h2 style="margin-top:20px">Modus</h2>${modes}
- <h2 style="margin-top:20px">Siegziel</h2>
- <div class="row">${[5,8,10].map(n=>`<button class="${S.target===n?"pri":""}" onclick="S.target=${n};setup()">${n} Karten</button>`).join("")}</div>
+ <h2 style="margin-top:20px">Modus</h2>${modi}${ziel}
  <h2 style="margin-top:20px">Weitere Einstellungen</h2><label class="opt ${S.varOpt?"sel":""}"><input type="checkbox" ${S.varOpt?"checked":""} onchange="S.varOpt=this.checked;save();setup()"><b>Andere Version anhören</b><br><span class="mute">Bei Stücken mit mehreren Aufnahmen gibt es einen Knopf zum Wechseln.</span></label>
- <h2 style="margin-top:24px">Eigene Stücke testen</h2><p class="note">Wähle <b>stuecke.json</b> und die fertigen Dateien <b>1.mp3, 2.mp3, …</b> aus dem Ordner audio aus (mehrere gleichzeitig mit Cmd+A oder nacheinander: sie werden gesammelt). Es werden mindestens 3 Stücke mit Audio gebraucht.</p><p style="margin:6px 0"><b>Dateien</b> (einzeln oder mehrere):</p><input type="file" multiple onchange="importFiles(this)" aria-label="Dateien auswählen"><p style="margin:10px 0 6px"><b>oder ganzer Ordner</b> (z. B. audio):</p><input type="file" webkitdirectory multiple onchange="importFiles(this)" aria-label="Ordner auswählen"><p class="note" id="impmsg"></p>
- <button class="pri big" onclick="startGame()">Spiel starten</button>`);
+ <details style="margin-top:24px"><summary class="mute">Für Tests: eigene Dateien laden</summary><p class="note">Wähle <b>stuecke.json</b> und die Dateien <b>1.mp3, 2.mp3, …</b> aus (einzeln oder mehrere).</p><input type="file" multiple onchange="importFiles(this)" aria-label="Dateien auswählen"><p style="margin:10px 0 6px"><b>oder ganzer Ordner:</b></p><input type="file" webkitdirectory multiple onchange="importFiles(this)" aria-label="Ordner auswählen"><p class="note" id="impmsg"></p></details>
+ <button class="pri big" onclick="${stil==="klassisch"?"startKarten()":"startGame()"}">Spiel starten</button>`);
 }
+
 function game(){
  const p = S.players[S.cur], id = S.active, ep = S.mode==="epoche";
- const head = `<div class="bar"><h2 style="margin:0">${esc(p.n)} ist dran</h2><span class="mute">${MODES[S.mode].n}</span></div>`;
+ const head = `<div class="bar"><h2 style="margin:0">${esc(p.n)} ist dran</h2><span class="mute">${S.start>0?"Startkarte":MODES[S.mode].n}</span></div>`;
  if(id==null){
-  const left = S.deck.length;
-  $(head+`<p>${S.msg?`<b class="bad">${esc(S.msg)}</b><br>`:""}Halte das Handy an die nächste Karte.</p>
-  ${tl(p,false)}
-  <button class="big" onclick="rnd()" ${left?"":"disabled"}>Zufällige Karte ziehen (zum Testen)</button>
-  ${score()}<p class="note">Noch ${left} Karten im Stapel.</p>
+  const left = S.deck.length, st = S.start>0;
+  const msg = S.msg ? `<b class="bad">${esc(S.msg)}</b><br>` : "";
+  const ziehen = S.stil==="digital"
+   ? `<p>${msg}Tippe auf „Karte ziehen“.</p>${tl(p,false)}<button class="pri big" onclick="rnd()" ${left?"":"disabled"}>Karte ziehen</button>`
+   : `<div class="nfc" aria-hidden="true">&#9834;</div><h2 style="text-align:center">${st?"Startkarte ziehen":"Ziehe eine Karte vom Stapel"}</h2>
+   <p style="text-align:center">${msg}${st?"Ziehe deine Startkarte vom Stapel und halte sie an die Oberkante der Rückseite deines Handys. Du musst noch nichts raten: Die Karte kommt direkt an den Anfang deiner Zeitleiste.":"Halte sie an die Oberkante der Rückseite deines Handys, bis die Seite mit der Musik erscheint."}</p>
+   ${st?"":tl(p,false)}
+   <details style="margin-top:20px"><summary class="mute">Karte funktioniert nicht?</summary><p class="note">Gib die Kartennummer ein oder ziehe zum Testen eine zufällige Karte.</p>
+   <input type="text" id="knr" inputmode="numeric" placeholder="Kartennummer" aria-label="Kartennummer"><p class="bad" id="kmsg"></p>
+   <div class="row"><button onclick="nummerWaehlen()">Karte öffnen</button><button onclick="rnd()" ${left?"":"disabled"}>Zufällige Karte</button></div></details>`;
+  $(head+`${ziehen}
+  ${st?"":score()}<p class="note">Noch ${left} Karten im Stapel.</p>
   ${S.ce?`<p><b>Spiel wirklich beenden?</b></p><div class="row"><button class="pri" onclick="S.ce=false;S.phase='setup';save();render()">Ja, beenden</button><button onclick="S.ce=false;render()">Zurück</button></div>`:`<button onclick="S.ce=true;render()">Spiel beenden</button>`}`);
   return;
  }
  const P = PIECES[id];
+ if(S.start>0){
+  $(head+`<div class="res"><h3>Deine Startkarte</h3>${cardHtml(id)}</div>
+  <p>Lege die Karte offen vor dich hin, sie steht jetzt am Anfang deiner Zeitleiste. Du kannst das Stück gern kurz anhören.</p>
+  <div class="play">${wiedergabeHtml(P)}</div>
+  <button class="pri big" onclick="startkarteWeiter()">${S.start===1?"Spiel beginnen":"Weiter zum nächsten Spieler"}</button>`);
+  return;
+ }
  const player = `<div class="play"><h3>Welches Stück ist das?</h3>${P.a?`<div id="yt"><button class="pri big" onclick="playA()">▶ Abspielen</button></div>`:P.v?`<div id="yt"><button class="pri big" onclick="playYt()">▶ Abspielen</button></div>`:`<p class="note">Platzhalter: Hier läuft später die Aufnahme zu Karte ${id}.</p>`}</div>`;
  if(!S.revealed){
   let pick;
@@ -331,8 +344,8 @@ function game(){
  const r = S.res, extras = S.mode==="experte"||S.mode==="profi";
  $(head+`<div class="res"><h3 class="${r.ok?"ok":"bad"}">${r.ok?"Richtig!":"Leider falsch."}</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P.y)}</p></div>
  ${extras?`<h3>Zusatzpunkte</h3>
- <label class="opt"><input type="checkbox" id="x1">Komponist und Werk genannt</label>
- ${S.mode==="profi"?`<label class="opt"><input type="checkbox" id="x2">Jahr auf 5 Jahre genau</label>`:""}`:""}
+ <label class="opt"><input type="checkbox" ${S.gx1?"checked":""} onchange="S.gx1=this.checked;save()">Komponist und Werk genannt</label>
+ ${S.mode==="profi"?`<label class="opt"><input type="checkbox" ${S.gx2?"checked":""} onchange="S.gx2=this.checked;save()">Jahr auf 5 Jahre genau</label>`:""}`:""}
  <button class="pri big" onclick="next()">Weiter</button>`);
 }
 function tl(p,pickable){
@@ -405,10 +418,23 @@ function reveal(){
  else { const a = PIECES[p.tl[S.pick-1]], b = PIECES[p.tl[S.pick]]; ok = (!a||a.y<=y) && (!b||y<=b.y); }
  S.res = {ok}; S.revealed = true; save(); render();
 }
+function startkarteWeiter(){
+ const p = S.players[S.cur], id = S.active;
+ p.tl = [id]; stopA(); S.deck = S.deck.filter(d=>d!==id);
+ S.active = null; S.pick = null; S.revealed = false; S.start--; S.cur = (S.cur+1)%S.players.length;
+ try{ history.replaceState(null,"",location.pathname); }catch(e){}
+ save(); render();
+}
+function nummerWaehlen(){
+ const n = parseInt(document.getElementById("knr").value,10), m = document.getElementById("kmsg");
+ if(!PIECES[n]){ if(m) m.textContent = "Diese Nummer gibt es nicht."; return; }
+ try{ location.hash = "#"+n; }catch(e){}
+ if(!checkHash() && S.active!==n && m) m.textContent = "Diese Karte ist nicht mehr im Stapel.";
+}
 function next(){
  const p = S.players[S.cur], id = S.active;
- const x1 = document.getElementById("x1"), x2 = document.getElementById("x2");
- if(x1&&x1.checked) p.tokens++; if(x2&&x2.checked) p.tokens++;
+ if(S.gx1) p.tokens++; if(S.gx2) p.tokens++;
+ S.gx1 = false; S.gx2 = false;
  if(S.res.ok){ p.tl.push(id); p.tl.sort((a,b)=>PIECES[a].y-PIECES[b].y); }
  stopA(); S.deck = S.deck.filter(d=>d!==id);
  S.active = null; S.pick = null; S.revealed = false;

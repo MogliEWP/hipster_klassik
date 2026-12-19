@@ -70,15 +70,15 @@ h2,h3{font-style:italic}
 // Pro Stück optional: v:"YouTube-Link" (mit ?t=30 für die Startsekunde), s:Startsekunde, e:Endsekunde
 const PIECES = {
  1:{c:"Antonio Vivaldi",w:"Die vier Jahreszeiten – Frühling",y:1725,a:""},
- 2:{c:"Johann Sebastian Bach",w:"Brandenburgisches Konzert Nr. 3",y:1721,a:""},
- 3:{c:"Georg Friedrich Händel",w:"Wassermusik",y:1717,a:""},
- 4:{c:"Wolfgang Amadeus Mozart",w:"Eine kleine Nachtmusik",y:1787,a:""},
+ 2:{c:"Johann Bach",w:"Brandenburgisches Konzert Nr. 3",y:1721,a:""},
+ 3:{c:"Georg Händel",w:"Wassermusik",y:1717,a:""},
+ 4:{c:"Wolfgang Mozart",w:"Eine kleine Nachtmusik",y:1787,a:""},
  5:{c:"Ludwig van Beethoven",w:"Sinfonie Nr. 5, 1. Satz",y:1808,a:""},
  6:{c:"Ludwig van Beethoven",w:"Für Elise",y:1810,a:""},
  7:{c:"Franz Schubert",w:"Ave Maria",y:1825,a:""},
  8:{c:"Bedřich Smetana",w:"Die Moldau",y:1874,a:""},
  9:{c:"Edvard Grieg",w:"Morgenstimmung (Peer Gynt)",y:1875,a:""},
- 10:{c:"Peter Tschaikowsky",w:"Schwanensee – Szene",y:1876,a:""},
+ 10:{c:"Pjotr Tschaikowsky",w:"Schwanensee – Szene",y:1876,a:""},
  11:{c:"Claude Debussy",w:"Clair de Lune",y:1905,a:""},
  12:{c:"Maurice Ravel",w:"Boléro",y:1928,a:""}
 };
@@ -88,8 +88,9 @@ const MODES = {
  profi:{n:"Profi",d:"Wie Experte, plus Jahr auf 5 Jahre genau: 1 Token."},
  epoche:{n:"Epochen",d:"Nur die richtige Epoche wählen – für Einsteiger."}
 };
-const EPOCHS = [["Barock",0,1750],["Klassik",1750,1820],["Romantik",1820,1900],["Moderne",1900,3000]];
-const epochOf = y => EPOCHS.find(e => y >= e[1] && y < e[2])[0];
+const EPOCHS = [["Barock",0,1750],["Klassik",1750,1820],["Romantik",1820,1880],["Spätromantik",1880,1910],["Moderne",1910,1960],["Zeitgenössisch",1960,3000],["Filmmusik",0,0]];
+// Kategorie: ausdrückliche Angabe (P.k, z. B. Filmmusik) hat Vorrang, sonst nach Jahr
+const epochOf = P => (P.k && EPOCHS.some(e=>e[0]===P.k)) ? P.k : EPOCHS.find(e => e[2]>e[1] && P.y >= e[1] && P.y < e[2])[0];
 
 // ---------- Zustand ----------
 const KEY = "klassik-zeitreise-v1";
@@ -99,8 +100,8 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $ = h => { document.getElementById("app").innerHTML = h; };
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const EPCOL = {Barock:"#b08a3e",Klassik:"#4a6fa5",Romantik:"#a0476b",Moderne:"#3c8a84"};
-const cardHtml = id => { const P = PIECES[id], e = epochOf(P.y); return `<p class="card" style="--ep:${EPCOL[e]}"><b>${P.y}</b><i class="ep">${e}</i><br>${esc(P.c)}<br><span class="wk">${esc(P.w)}</span></p>`; };
+const EPCOL = {Barock:"#b08a3e",Klassik:"#4a6fa5",Romantik:"#a0476b",Spätromantik:"#7a5ea8",Moderne:"#3c8a84",Zeitgenössisch:"#c8623a",Filmmusik:"#7d9a3c"};
+const cardHtml = id => { const P = PIECES[id], e = epochOf(P); return `<p class="card" style="--ep:${EPCOL[e]}"><b>${P.y}</b><i class="ep">${e}</i><br>${esc(P.c)}<br><span class="wk">${esc(P.w)}</span></p>`; };
 
 function startGame(){
  const names = S.names.map(n=>n.trim()).filter(Boolean);
@@ -182,7 +183,7 @@ const RATETEXT = {
  normal:"Lege die Karte mit der Musikseite nach oben an die Stelle in deiner Zeitleiste, wo sie deiner Meinung nach hingehört.",
  experte:"Lege die Karte an die richtige Stelle deiner Zeitleiste und nenne Komponist und Werk.",
  profi:"Lege die Karte an die richtige Stelle deiner Zeitleiste und nenne Komponist, Werk und das Jahr (auf 5 Jahre genau).",
- epoche:"Nenne die Epoche: Barock, Klassik, Romantik oder Moderne."
+ epoche:"Nenne die Epoche: Barock, Klassik, Romantik, Spätromantik, Moderne, Zeitgenössisch oder Filmmusik."
 };
 const STUFEN = [3,6,12,25,90], PUNKTE = [5,4,3,2,1];
 function hSpiel(){ const P = PIECES[S.active]; if(P && P.a) playA(false,STUFEN[S.h.st]); }
@@ -222,7 +223,7 @@ function haeppchen(kopf,id,P){
  }
  if(h.ph==="fertig"){
   const g = h.gewinn;
-  $(kopf+`<div class="res"><h3 class="${g?"ok":"bad"}">${g?esc(S.players[g.who].n)+" bekommt "+g.pts+(g.pts===1?" Punkt":" Punkte"):"Niemand hat es erkannt"}</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P.y)}</p></div>
+  $(kopf+`<div class="res"><h3 class="${g?"ok":"bad"}">${g?esc(S.players[g.who].n)+" bekommt "+g.pts+(g.pts===1?" Punkt":" Punkte"):"Niemand hat es erkannt"}</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P)}</p></div>
   ${P.a?`<div id="yt"><button class="big" onclick="playA()">▶ Ganzes Stück anhören</button></div>`:""}
   <p class="note">Punkte: ${S.players.map(q=>esc(q.n)+" "+q.pts).join(" · ")} (Ziel ${S.ptsZiel||15})</p>
   <button class="pri big" onclick="kartenNext()">${S.winner!=null?"Zum Ergebnis":"Nächste Karte"}</button>`);
@@ -275,7 +276,7 @@ function karten(){
  const prüf = S.mode==="epoche"
   ? "Habt ihr die Epoche richtig genannt?"
   : "Dreht die Karte um und prüft gemeinsam, ob sie richtig liegt. Wenn ja, bleibt sie in der Zeitleiste, sonst kommt sie auf den Ablagestapel.";
- $(kopf+`<div class="res"><h3>Auflösung</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P.y)}</p></div>
+ $(kopf+`<div class="res"><h3>Auflösung</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P)}</p></div>
   ${SRC?`<button id="pb" onclick="pauseA()">⏸ Pause</button>`:""}
   <p>${prüf}</p>${extras}
   <button class="pri big" onclick="kartenNext()">Nächste Karte</button>`);
@@ -342,7 +343,7 @@ function game(){
   return;
  }
  const r = S.res, extras = S.mode==="experte"||S.mode==="profi";
- $(head+`<div class="res"><h3 class="${r.ok?"ok":"bad"}">${r.ok?"Richtig!":"Leider falsch."}</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P.y)}</p></div>
+ $(head+`<div class="res"><h3 class="${r.ok?"ok":"bad"}">${r.ok?"Richtig!":"Leider falsch."}</h3>${cardHtml(id)}<p class="note">Epoche: ${epochOf(P)}</p></div>
  ${extras?`<h3>Zusatzpunkte</h3>
  <label class="opt"><input type="checkbox" ${S.gx1?"checked":""} onchange="S.gx1=this.checked;save()">Komponist und Werk genannt</label>
  ${S.mode==="profi"?`<label class="opt"><input type="checkbox" ${S.gx2?"checked":""} onchange="S.gx2=this.checked;save()">Jahr auf 5 Jahre genau</label>`:""}`:""}
@@ -368,7 +369,7 @@ async function importFiles(inp){
  }
  if(!Array.isArray(list)){ msg.textContent = "Bitte auch die Datei stuecke.json auswählen."; return; }
  const np = {};
- list.forEach(s=>{ if(aud[s.nr]) np[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,a:true,raws:Object.keys(aud[s.nr]).sort((x,y)=>x-y).map(i=>aud[s.nr][i]),bufs:[]}; });
+ list.forEach(s=>{ if(aud[s.nr]) np[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,k:s.kategorie,a:true,raws:Object.keys(aud[s.nr]).sort((x,y)=>x-y).map(i=>aud[s.nr][i]),bufs:[]}; });
  const n = Object.keys(np).length;
  if(n<1){ msg.textContent = "Bisher "+Object.keys(aud).length+" Audiodateien erkannt, davon passend zur Liste: "+n+". Wähle weitere Dateien aus (Dateiname = Nummer, z. B. 7.mp3)."; return; }
  for(const k in PIECES) delete PIECES[k];
@@ -414,7 +415,7 @@ function playYt(){
 function rnd(){ if(!S.deck.length) return; S.active = S.deck[Math.floor(Math.random()*S.deck.length)]; S.pick=null; save(); render(); }
 function reveal(){
  const p = S.players[S.cur], y = PIECES[S.active].y; let ok;
- if(S.mode==="epoche") ok = S.pick===epochOf(y);
+ if(S.mode==="epoche") ok = S.pick===epochOf(PIECES[S.active]);
  else { const a = PIECES[p.tl[S.pick-1]], b = PIECES[p.tl[S.pick]]; ok = (!a||a.y<=y) && (!b||y<=b.y); }
  S.res = {ok}; S.revealed = true; save(); render();
 }
@@ -497,7 +498,7 @@ async function fetchAudio(P,i){
    if(Array.isArray(l) && l.length){
     for(const k in PIECES) delete PIECES[k];
     l.forEach(s=>{ const n = s.varianten||1;
-     PIECES[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,a:true,n,urls:Array.from({length:n},(_,i)=>"audio/"+s.nr+(i?"_"+(i+1):"")+".mp3"),files:Array.from({length:n},(_,i)=>s.nr+(i?"_"+(i+1):"")+".mp3"),raws:[],bufs:[]}; });
+     PIECES[s.nr] = {c:s.komponist,w:s.werk,y:s.jahr,k:s.kategorie,a:true,n,urls:Array.from({length:n},(_,i)=>"audio/"+s.nr+(i?"_"+(i+1):"")+".mp3"),files:Array.from({length:n},(_,i)=>s.nr+(i?"_"+(i+1):"")+".mp3"),raws:[],bufs:[]}; });
    }
   }
  }catch(e){}

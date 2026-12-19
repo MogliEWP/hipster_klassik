@@ -1,331 +1,408 @@
 [
  {
-  "nr": 2,
-  "komponist": "Pachelbel",
-  "werk": "Kanon in D",
-  "jahr": 1680,
-  "varianten": 1
- },
- {
-  "nr": 7,
-  "komponist": "Händel",
-  "werk": "Wassermusik",
-  "jahr": 1717,
-  "varianten": 1
- },
- {
-  "nr": 9,
-  "komponist": "Bach",
-  "werk": "Brandenburgisches Konzert Nr. 3",
-  "jahr": 1721,
-  "varianten": 2
- },
- {
-  "nr": 11,
-  "komponist": "Vivaldi",
-  "werk": "Die vier Jahreszeiten",
-  "jahr": 1725,
-  "varianten": 4
- },
- {
-  "nr": 15,
-  "komponist": "Bach",
-  "werk": "Weihnachtsoratorium",
-  "jahr": 1734,
-  "varianten": 2
- },
- {
-  "nr": 20,
-  "komponist": "Händel",
-  "werk": "Feuerwerksmusik",
-  "jahr": 1749,
-  "varianten": 3
- },
- {
-  "nr": 22,
-  "komponist": "Mozart",
-  "werk": "Türkischer Marsch",
-  "jahr": 1783,
-  "varianten": 1
- },
- {
-  "nr": 25,
-  "komponist": "Mozart",
-  "werk": "Eine kleine Nachtmusik",
-  "jahr": 1787,
-  "varianten": 4
- },
- {
-  "nr": 31,
+  "nr": 1,
   "komponist": "Mozart",
   "werk": "Requiem, Lacrimosa",
   "jahr": 1791,
   "varianten": 1
  },
  {
-  "nr": 35,
-  "komponist": "Beethoven",
-  "werk": "Mondscheinsonate",
-  "jahr": 1801,
-  "varianten": 3
+  "nr": 2,
+  "komponist": "Grieg",
+  "werk": "Peer Gynt",
+  "jahr": 1875,
+  "varianten": 4
  },
  {
-  "nr": 40,
-  "komponist": "Beethoven",
-  "werk": "Für Elise",
-  "jahr": 1810,
-  "varianten": 1
+  "nr": 3,
+  "komponist": "Zimmer",
+  "werk": "Time aus Inception",
+  "jahr": 2010,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
  },
  {
-  "nr": 42,
-  "komponist": "Schubert",
-  "werk": "Der Erlkönig",
-  "jahr": 1815,
-  "varianten": 1
- },
- {
-  "nr": 43,
-  "komponist": "Rossini",
-  "werk": "Der Barbier von Sevilla, Ouvertüre",
-  "jahr": 1816,
+  "nr": 4,
+  "komponist": "Bach",
+  "werk": "Weihnachtsoratorium",
+  "jahr": 1734,
   "varianten": 2
  },
  {
-  "nr": 46,
-  "komponist": "Weber",
-  "werk": "Der Freischütz, Ouvertüre",
-  "jahr": 1821,
-  "varianten": 1
+  "nr": 5,
+  "komponist": "Bach",
+  "werk": "Brandenburgisches Konzert Nr. 3",
+  "jahr": 1721,
+  "varianten": 2
  },
  {
-  "nr": 51,
-  "komponist": "Rossini",
-  "werk": "Wilhelm Tell, Ouvertüre",
-  "jahr": 1829,
-  "varianten": 1
- },
- {
-  "nr": 55,
-  "komponist": "Chopin",
-  "werk": "Nocturne Es-Dur op. 9 Nr. 2",
-  "jahr": 1832,
-  "varianten": 1
- },
- {
-  "nr": 58,
+  "nr": 6,
   "komponist": "Mendelssohn",
   "werk": "Sommernachtstraum, Hochzeitsmarsch",
   "jahr": 1842,
   "varianten": 1
  },
  {
-  "nr": 72,
-  "komponist": "Wagner",
-  "werk": "Walkürenritt",
-  "jahr": 1856,
-  "varianten": 1
- },
- {
-  "nr": 75,
+  "nr": 7,
   "komponist": "Strauß Sohn",
   "werk": "An der schönen blauen Donau",
   "jahr": 1867,
   "varianten": 2
  },
  {
-  "nr": 78,
-  "komponist": "Brahms",
-  "werk": "Ungarischer Tanz Nr. 5",
-  "jahr": 1869,
+  "nr": 8,
+  "komponist": "Rossini",
+  "werk": "Der Barbier von Sevilla, Ouvertüre",
+  "jahr": 1816,
+  "varianten": 2
+ },
+ {
+  "nr": 9,
+  "komponist": "Händel",
+  "werk": "Feuerwerksmusik",
+  "jahr": 1749,
+  "varianten": 3
+ },
+ {
+  "nr": 10,
+  "komponist": "Vaughan Williams",
+  "werk": "English Folk Song Suite",
+  "jahr": 1923,
+  "varianten": 3
+ },
+ {
+  "nr": 11,
+  "komponist": "Mozart",
+  "werk": "Türkischer Marsch",
+  "jahr": 1783,
   "varianten": 1
  },
  {
-  "nr": 82,
-  "komponist": "Saint-Saëns",
-  "werk": "Danse macabre",
-  "jahr": 1874,
+  "nr": 12,
+  "komponist": "Giacchino",
+  "werk": "Oben, Married Life",
+  "jahr": 2009,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 13,
+  "komponist": "Händel",
+  "werk": "Wassermusik",
+  "jahr": 1717,
   "varianten": 1
  },
  {
-  "nr": 96,
-  "komponist": "Saint-Saëns",
-  "werk": "Karneval der Tiere",
-  "jahr": 1886,
-  "varianten": 5
- },
- {
-  "nr": 107,
+  "nr": 14,
   "komponist": "Dvořák",
   "werk": "Sinfonie Nr. 9 „Aus der Neuen Welt“",
   "jahr": 1893,
   "varianten": 4
  },
  {
-  "nr": 117,
-  "komponist": "Rimski-Korsakow",
-  "werk": "Hummelflug",
-  "jahr": 1900,
-  "varianten": 1
- },
- {
-  "nr": 123,
-  "komponist": "Strawinsky",
-  "werk": "Le sacre du printemps",
-  "jahr": 1913,
-  "varianten": 1
- },
- {
-  "nr": 126,
+  "nr": 15,
   "komponist": "Holst",
   "werk": "Die Planeten, Jupiter",
   "jahr": 1916,
   "varianten": 3
  },
  {
-  "nr": 130,
-  "komponist": "Ravel",
-  "werk": "Boléro",
-  "jahr": 1928,
-  "varianten": 2
- },
- {
-  "nr": 133,
-  "komponist": "Orff",
-  "werk": "Carmina Burana, O Fortuna",
-  "jahr": 1936,
-  "varianten": 1
- },
- {
-  "nr": 146,
-  "komponist": "Bartók",
-  "werk": "Konzert für Orchester",
-  "jahr": 1943,
-  "varianten": 1
- },
- {
-  "nr": 167,
-  "komponist": "Jenkins",
-  "werk": "Palladio",
-  "jahr": 1995,
-  "varianten": 1
- },
- {
-  "nr": 171,
-  "komponist": "Einaudi",
-  "werk": "Una Mattina",
-  "jahr": 2004,
-  "varianten": 1
- },
- {
-  "nr": 176,
-  "komponist": "Einaudi",
-  "werk": "Experience",
-  "jahr": 2013,
-  "varianten": 1
- },
- {
-  "nr": 180,
-  "komponist": "Williams",
-  "werk": "Star Wars, Main Theme",
-  "jahr": 1977,
-  "varianten": 1
- },
- {
-  "nr": 181,
-  "komponist": "Morricone",
-  "werk": "Gabriel's Oboe aus The Mission",
-  "jahr": 1986,
-  "varianten": 1
- },
- {
-  "nr": 182,
-  "komponist": "Williams",
-  "werk": "Schindler's List, Theme",
-  "jahr": 1993,
-  "varianten": 1
- },
- {
-  "nr": 183,
-  "komponist": "Zimmer",
-  "werk": "Time aus Inception",
-  "jahr": 2010,
-  "varianten": 1
- },
- {
-  "nr": 196,
-  "komponist": "Williams",
-  "werk": "E.T., Flying Theme",
-  "jahr": 1982,
-  "varianten": 1
- },
- {
-  "nr": 204,
-  "komponist": "Williams",
-  "werk": "Jurassic Park, Theme",
-  "jahr": 1993,
-  "varianten": 1
- },
- {
-  "nr": 209,
-  "komponist": "Williams",
-  "werk": "Harry Potter, Hedwig's Theme",
+  "nr": 16,
+  "komponist": "Shore",
+  "werk": "Der Herr der Ringe",
   "jahr": 2001,
-  "varianten": 3
+  "varianten": 3,
+  "kategorie": "Filmmusik"
  },
  {
-  "nr": 213,
-  "komponist": "Badelt",
-  "werk": "Fluch der Karibik, He's a Pirate",
-  "jahr": 2003,
-  "varianten": 1
- },
- {
-  "nr": 215,
-  "komponist": "Djawadi",
-  "werk": "Game of Thrones, Main Title",
-  "jahr": 2011,
-  "varianten": 2
- },
- {
-  "nr": 216,
-  "komponist": "Zimmer",
-  "werk": "Interstellar, Cornfield Chase",
-  "jahr": 2014,
-  "varianten": 1
- },
- {
-  "nr": 224,
-  "komponist": "Mozart",
-  "werk": "Die Zauberflöte, Ouvertüre",
-  "jahr": 1791,
-  "varianten": 2
- },
- {
-  "nr": 234,
-  "komponist": "Tschaikowsky",
-  "werk": "Nussknacker",
-  "jahr": 1892,
-  "varianten": 4
- },
- {
-  "nr": 238,
+  "nr": 17,
   "komponist": "Schubert",
   "werk": "Sinfonie Nr. 5 B-Dur",
   "jahr": 1816,
   "varianten": 4
  },
  {
-  "nr": 239,
+  "nr": 18,
+  "komponist": "Pachelbel",
+  "werk": "Kanon in D",
+  "jahr": 1680,
+  "varianten": 1
+ },
+ {
+  "nr": 19,
+  "komponist": "Strawinsky",
+  "werk": "Le sacre du printemps",
+  "jahr": 1913,
+  "varianten": 7
+ },
+ {
+  "nr": 20,
+  "komponist": "Saint-Saëns",
+  "werk": "Danse macabre",
+  "jahr": 1874,
+  "varianten": 1
+ },
+ {
+  "nr": 21,
   "komponist": "Mendelssohn",
   "werk": "Sinfonie Nr. 5 „Reformation“",
   "jahr": 1830,
   "varianten": 4
  },
  {
-  "nr": 241,
-  "komponist": "Vaughan Williams",
-  "werk": "English Folk Song Suite",
-  "jahr": 1923,
+  "nr": 22,
+  "komponist": "Chopin",
+  "werk": "Nocturne Es-Dur op. 9 Nr. 2",
+  "jahr": 1832,
+  "varianten": 1
+ },
+ {
+  "nr": 23,
+  "komponist": "Rota",
+  "werk": "Der Pate, Love Theme",
+  "jahr": 1972,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 24,
+  "komponist": "Vivaldi",
+  "werk": "Die vier Jahreszeiten",
+  "jahr": 1725,
+  "varianten": 4
+ },
+ {
+  "nr": 25,
+  "komponist": "Offenbach",
+  "werk": "Can-Can",
+  "jahr": 1858,
+  "varianten": 1
+ },
+ {
+  "nr": 26,
+  "komponist": "Mozart",
+  "werk": "Die Zauberflöte, Ouvertüre",
+  "jahr": 1791,
+  "varianten": 2
+ },
+ {
+  "nr": 27,
+  "komponist": "Beethoven",
+  "werk": "Mondscheinsonate",
+  "jahr": 1801,
   "varianten": 3
+ },
+ {
+  "nr": 28,
+  "komponist": "Williams",
+  "werk": "E.T., Flying Theme",
+  "jahr": 1982,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 29,
+  "komponist": "Rimski-Korsakow",
+  "werk": "Hummelflug",
+  "jahr": 1900,
+  "varianten": 1
+ },
+ {
+  "nr": 30,
+  "komponist": "Rossini",
+  "werk": "Wilhelm Tell, Ouvertüre",
+  "jahr": 1829,
+  "varianten": 1
+ },
+ {
+  "nr": 31,
+  "komponist": "Einaudi",
+  "werk": "Experience",
+  "jahr": 2013,
+  "varianten": 1
+ },
+ {
+  "nr": 32,
+  "komponist": "Wagner",
+  "werk": "Walkürenritt",
+  "jahr": 1856,
+  "varianten": 1
+ },
+ {
+  "nr": 33,
+  "komponist": "Strauß Sohn",
+  "werk": "Kaiserwalzer",
+  "jahr": 1888,
+  "varianten": 2
+ },
+ {
+  "nr": 34,
+  "komponist": "Horner",
+  "werk": "Titanic, Hymn to the Sea",
+  "jahr": 1997,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 35,
+  "komponist": "Zimmer",
+  "werk": "Interstellar, Cornfield Chase",
+  "jahr": 2014,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 36,
+  "komponist": "Djawadi",
+  "werk": "Game of Thrones, Main Title",
+  "jahr": 2011,
+  "varianten": 2,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 37,
+  "komponist": "Mozart",
+  "werk": "Eine kleine Nachtmusik",
+  "jahr": 1787,
+  "varianten": 4
+ },
+ {
+  "nr": 38,
+  "komponist": "Einaudi",
+  "werk": "Una Mattina",
+  "jahr": 2004,
+  "varianten": 1
+ },
+ {
+  "nr": 39,
+  "komponist": "Strawinsky",
+  "werk": "Psalmensinfonie",
+  "jahr": 1930,
+  "varianten": 3
+ },
+ {
+  "nr": 40,
+  "komponist": "Ravel",
+  "werk": "Boléro",
+  "jahr": 1928,
+  "varianten": 2
+ },
+ {
+  "nr": 41,
+  "komponist": "Badelt",
+  "werk": "Fluch der Karibik, He's a Pirate",
+  "jahr": 2003,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 42,
+  "komponist": "Orff",
+  "werk": "Carmina Burana, O Fortuna",
+  "jahr": 1936,
+  "varianten": 1
+ },
+ {
+  "nr": 43,
+  "komponist": "Saint-Saëns",
+  "werk": "Karneval der Tiere",
+  "jahr": 1886,
+  "varianten": 5
+ },
+ {
+  "nr": 44,
+  "komponist": "Weber",
+  "werk": "Der Freischütz, Ouvertüre",
+  "jahr": 1821,
+  "varianten": 1
+ },
+ {
+  "nr": 45,
+  "komponist": "Schubert",
+  "werk": "Der Erlkönig",
+  "jahr": 1815,
+  "varianten": 1
+ },
+ {
+  "nr": 46,
+  "komponist": "Williams",
+  "werk": "Schindler's List, Theme",
+  "jahr": 1993,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 47,
+  "komponist": "Williams",
+  "werk": "Jurassic Park, Theme",
+  "jahr": 1993,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 48,
+  "komponist": "Beethoven",
+  "werk": "Für Elise",
+  "jahr": 1810,
+  "varianten": 1
+ },
+ {
+  "nr": 49,
+  "komponist": "Jenkins",
+  "werk": "Palladio",
+  "jahr": 1995,
+  "varianten": 1
+ },
+ {
+  "nr": 50,
+  "komponist": "Brahms",
+  "werk": "Ungarischer Tanz Nr. 5",
+  "jahr": 1869,
+  "varianten": 1
+ },
+ {
+  "nr": 51,
+  "komponist": "Bartók",
+  "werk": "Konzert für Orchester",
+  "jahr": 1943,
+  "varianten": 1
+ },
+ {
+  "nr": 52,
+  "komponist": "Schostakowitsch",
+  "werk": "Walzer Nr. 2 aus der Suite für Varieté-Orchester",
+  "jahr": 1956,
+  "varianten": 1
+ },
+ {
+  "nr": 53,
+  "komponist": "Williams",
+  "werk": "Harry Potter, Hedwig's Theme",
+  "jahr": 2001,
+  "varianten": 3,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 54,
+  "komponist": "Morricone",
+  "werk": "Gabriel's Oboe aus The Mission",
+  "jahr": 1986,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 55,
+  "komponist": "Tschaikowsky",
+  "werk": "Nussknacker",
+  "jahr": 1876,
+  "varianten": 8
+ },
+ {
+  "nr": 56,
+  "komponist": "Williams",
+  "werk": "Star Wars, Main Theme",
+  "jahr": 1977,
+  "varianten": 2,
+  "kategorie": "Filmmusik"
  }
 ]

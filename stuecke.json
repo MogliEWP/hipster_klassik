@@ -1,21 +1,21 @@
 [
  {
   "nr": 1,
-  "komponist": "Mozart",
+  "komponist": "Wolfgang Mozart",
   "werk": "Requiem, Lacrimosa",
   "jahr": 1791,
   "varianten": 1
  },
  {
   "nr": 2,
-  "komponist": "Grieg",
+  "komponist": "Edvard Grieg",
   "werk": "Peer Gynt",
   "jahr": 1875,
   "varianten": 4
  },
  {
   "nr": 3,
-  "komponist": "Zimmer",
+  "komponist": "Hans Zimmer",
   "werk": "Time aus Inception",
   "jahr": 2010,
   "varianten": 1,
@@ -23,63 +23,63 @@
  },
  {
   "nr": 4,
-  "komponist": "Bach",
+  "komponist": "Johann Bach",
   "werk": "Weihnachtsoratorium",
   "jahr": 1734,
   "varianten": 2
  },
  {
   "nr": 5,
-  "komponist": "Bach",
+  "komponist": "Johann Bach",
   "werk": "Brandenburgisches Konzert Nr. 3",
   "jahr": 1721,
   "varianten": 2
  },
  {
   "nr": 6,
-  "komponist": "Mendelssohn",
+  "komponist": "Felix Mendelssohn",
   "werk": "Sommernachtstraum, Hochzeitsmarsch",
   "jahr": 1842,
   "varianten": 1
  },
  {
   "nr": 7,
-  "komponist": "Strauß Sohn",
+  "komponist": "Johann Strauß (Sohn)",
   "werk": "An der schönen blauen Donau",
   "jahr": 1867,
   "varianten": 2
  },
  {
   "nr": 8,
-  "komponist": "Rossini",
+  "komponist": "Gioachino Rossini",
   "werk": "Der Barbier von Sevilla, Ouvertüre",
   "jahr": 1816,
   "varianten": 2
  },
  {
   "nr": 9,
-  "komponist": "Händel",
+  "komponist": "Georg Händel",
   "werk": "Feuerwerksmusik",
   "jahr": 1749,
   "varianten": 3
  },
  {
   "nr": 10,
-  "komponist": "Vaughan Williams",
+  "komponist": "Ralph Vaughan Williams",
   "werk": "English Folk Song Suite",
   "jahr": 1923,
   "varianten": 3
  },
  {
   "nr": 11,
-  "komponist": "Mozart",
+  "komponist": "Wolfgang Mozart",
   "werk": "Türkischer Marsch",
   "jahr": 1783,
   "varianten": 1
  },
  {
   "nr": 12,
-  "komponist": "Giacchino",
+  "komponist": "Michael Giacchino",
   "werk": "Oben, Married Life",
   "jahr": 2009,
   "varianten": 1,
@@ -87,28 +87,28 @@
  },
  {
   "nr": 13,
-  "komponist": "Händel",
+  "komponist": "Georg Händel",
   "werk": "Wassermusik",
   "jahr": 1717,
   "varianten": 1
  },
  {
   "nr": 14,
-  "komponist": "Dvořák",
+  "komponist": "Antonín Dvořák",
   "werk": "Sinfonie Nr. 9 „Aus der Neuen Welt“",
   "jahr": 1893,
   "varianten": 4
  },
  {
   "nr": 15,
-  "komponist": "Holst",
+  "komponist": "Gustav Holst",
   "werk": "Die Planeten, Jupiter",
   "jahr": 1916,
   "varianten": 3
  },
  {
   "nr": 16,
-  "komponist": "Shore",
+  "komponist": "Howard Shore",
   "werk": "Der Herr der Ringe",
   "jahr": 2001,
   "varianten": 3,
@@ -116,49 +116,49 @@
  },
  {
   "nr": 17,
-  "komponist": "Schubert",
+  "komponist": "Franz Schubert",
   "werk": "Sinfonie Nr. 5 B-Dur",
   "jahr": 1816,
   "varianten": 4
  },
  {
   "nr": 18,
-  "komponist": "Pachelbel",
+  "komponist": "Johann Pachelbel",
   "werk": "Kanon in D",
   "jahr": 1680,
   "varianten": 1
  },
  {
   "nr": 19,
-  "komponist": "Strawinsky",
+  "komponist": "Igor Strawinsky",
   "werk": "Le sacre du printemps",
   "jahr": 1913,
   "varianten": 7
  },
  {
   "nr": 20,
-  "komponist": "Saint-Saëns",
+  "komponist": "Camille Saint-Saëns",
   "werk": "Danse macabre",
   "jahr": 1874,
   "varianten": 1
  },
  {
   "nr": 21,
-  "komponist": "Mendelssohn",
+  "komponist": "Felix Mendelssohn",
   "werk": "Sinfonie Nr. 5 „Reformation“",
   "jahr": 1830,
   "varianten": 4
  },
  {
   "nr": 22,
-  "komponist": "Chopin",
+  "komponist": "Frédéric Chopin",
   "werk": "Nocturne Es-Dur op. 9 Nr. 2",
   "jahr": 1832,
   "varianten": 1
  },
  {
   "nr": 23,
-  "komponist": "Rota",
+  "komponist": "Nino Rota",
   "werk": "Der Pate, Love Theme",
   "jahr": 1972,
   "varianten": 1,
@@ -166,35 +166,35 @@
  },
  {
   "nr": 24,
-  "komponist": "Vivaldi",
+  "komponist": "Antonio Vivaldi",
   "werk": "Die vier Jahreszeiten",
   "jahr": 1725,
   "varianten": 4
  },
  {
   "nr": 25,
-  "komponist": "Offenbach",
+  "komponist": "Jacques Offenbach",
   "werk": "Can-Can",
   "jahr": 1858,
   "varianten": 1
  },
  {
   "nr": 26,
-  "komponist": "Mozart",
+  "komponist": "Wolfgang Mozart",
   "werk": "Die Zauberflöte, Ouvertüre",
   "jahr": 1791,
   "varianten": 2
  },
  {
   "nr": 27,
-  "komponist": "Beethoven",
+  "komponist": "Ludwig van Beethoven",
   "werk": "Mondscheinsonate",
   "jahr": 1801,
   "varianten": 3
  },
  {
   "nr": 28,
-  "komponist": "Williams",
+  "komponist": "John Williams",
   "werk": "E.T., Flying Theme",
   "jahr": 1982,
   "varianten": 1,
@@ -202,42 +202,42 @@
  },
  {
   "nr": 29,
-  "komponist": "Rimski-Korsakow",
+  "komponist": "Nikolai Rimski-Korsakow",
   "werk": "Hummelflug",
   "jahr": 1900,
   "varianten": 1
  },
  {
   "nr": 30,
-  "komponist": "Rossini",
+  "komponist": "Gioachino Rossini",
   "werk": "Wilhelm Tell, Ouvertüre",
   "jahr": 1829,
   "varianten": 1
  },
  {
   "nr": 31,
-  "komponist": "Einaudi",
+  "komponist": "Ludovico Einaudi",
   "werk": "Experience",
   "jahr": 2013,
   "varianten": 1
  },
  {
   "nr": 32,
-  "komponist": "Wagner",
+  "komponist": "Richard Wagner",
   "werk": "Walkürenritt",
   "jahr": 1856,
   "varianten": 1
  },
  {
   "nr": 33,
-  "komponist": "Strauß Sohn",
+  "komponist": "Johann Strauß (Sohn)",
   "werk": "Kaiserwalzer",
   "jahr": 1888,
   "varianten": 2
  },
  {
   "nr": 34,
-  "komponist": "Horner",
+  "komponist": "James Horner",
   "werk": "Titanic, Hymn to the Sea",
   "jahr": 1997,
   "varianten": 1,
@@ -245,7 +245,7 @@
  },
  {
   "nr": 35,
-  "komponist": "Zimmer",
+  "komponist": "Hans Zimmer",
   "werk": "Interstellar, Cornfield Chase",
   "jahr": 2014,
   "varianten": 1,
@@ -253,7 +253,7 @@
  },
  {
   "nr": 36,
-  "komponist": "Djawadi",
+  "komponist": "Ramin Djawadi",
   "werk": "Game of Thrones, Main Title",
   "jahr": 2011,
   "varianten": 2,
@@ -261,35 +261,35 @@
  },
  {
   "nr": 37,
-  "komponist": "Mozart",
+  "komponist": "Wolfgang Mozart",
   "werk": "Eine kleine Nachtmusik",
   "jahr": 1787,
   "varianten": 4
  },
  {
   "nr": 38,
-  "komponist": "Einaudi",
+  "komponist": "Ludovico Einaudi",
   "werk": "Una Mattina",
   "jahr": 2004,
   "varianten": 1
  },
  {
   "nr": 39,
-  "komponist": "Strawinsky",
+  "komponist": "Igor Strawinsky",
   "werk": "Psalmensinfonie",
   "jahr": 1930,
   "varianten": 3
  },
  {
   "nr": 40,
-  "komponist": "Ravel",
+  "komponist": "Maurice Ravel",
   "werk": "Boléro",
   "jahr": 1928,
   "varianten": 2
  },
  {
   "nr": 41,
-  "komponist": "Badelt",
+  "komponist": "Klaus Badelt",
   "werk": "Fluch der Karibik, He's a Pirate",
   "jahr": 2003,
   "varianten": 1,
@@ -297,35 +297,35 @@
  },
  {
   "nr": 42,
-  "komponist": "Orff",
+  "komponist": "Carl Orff",
   "werk": "Carmina Burana, O Fortuna",
   "jahr": 1936,
   "varianten": 1
  },
  {
   "nr": 43,
-  "komponist": "Saint-Saëns",
+  "komponist": "Camille Saint-Saëns",
   "werk": "Karneval der Tiere",
   "jahr": 1886,
   "varianten": 5
  },
  {
   "nr": 44,
-  "komponist": "Weber",
+  "komponist": "Carl von Weber",
   "werk": "Der Freischütz, Ouvertüre",
   "jahr": 1821,
   "varianten": 1
  },
  {
   "nr": 45,
-  "komponist": "Schubert",
+  "komponist": "Franz Schubert",
   "werk": "Der Erlkönig",
   "jahr": 1815,
   "varianten": 1
  },
  {
   "nr": 46,
-  "komponist": "Williams",
+  "komponist": "John Williams",
   "werk": "Schindler's List, Theme",
   "jahr": 1993,
   "varianten": 1,
@@ -333,7 +333,7 @@
  },
  {
   "nr": 47,
-  "komponist": "Williams",
+  "komponist": "John Williams",
   "werk": "Jurassic Park, Theme",
   "jahr": 1993,
   "varianten": 1,
@@ -341,42 +341,42 @@
  },
  {
   "nr": 48,
-  "komponist": "Beethoven",
+  "komponist": "Ludwig van Beethoven",
   "werk": "Für Elise",
   "jahr": 1810,
   "varianten": 1
  },
  {
   "nr": 49,
-  "komponist": "Jenkins",
+  "komponist": "Karl Jenkins",
   "werk": "Palladio",
   "jahr": 1995,
   "varianten": 1
  },
  {
   "nr": 50,
-  "komponist": "Brahms",
+  "komponist": "Johannes Brahms",
   "werk": "Ungarischer Tanz Nr. 5",
   "jahr": 1869,
   "varianten": 1
  },
  {
   "nr": 51,
-  "komponist": "Bartók",
+  "komponist": "Béla Bartók",
   "werk": "Konzert für Orchester",
   "jahr": 1943,
   "varianten": 1
  },
  {
   "nr": 52,
-  "komponist": "Schostakowitsch",
+  "komponist": "Dmitri Schostakowitsch",
   "werk": "Walzer Nr. 2 aus der Suite für Varieté-Orchester",
   "jahr": 1956,
   "varianten": 1
  },
  {
   "nr": 53,
-  "komponist": "Williams",
+  "komponist": "John Williams",
   "werk": "Harry Potter, Hedwig's Theme",
   "jahr": 2001,
   "varianten": 3,
@@ -384,7 +384,7 @@
  },
  {
   "nr": 54,
-  "komponist": "Morricone",
+  "komponist": "Ennio Morricone",
   "werk": "Gabriel's Oboe aus The Mission",
   "jahr": 1986,
   "varianten": 1,
@@ -392,14 +392,14 @@
  },
  {
   "nr": 55,
-  "komponist": "Tschaikowsky",
+  "komponist": "Pjotr Tschaikowsky",
   "werk": "Nussknacker",
   "jahr": 1876,
   "varianten": 8
  },
  {
   "nr": 56,
-  "komponist": "Williams",
+  "komponist": "John Williams",
   "werk": "Star Wars, Main Theme",
   "jahr": 1977,
   "varianten": 2,

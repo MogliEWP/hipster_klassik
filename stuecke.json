@@ -404,5 +404,26 @@
   "jahr": 1977,
   "varianten": 2,
   "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 63,
+  "komponist": "Ludwig van Beethoven",
+  "werk": "Sinfonie Nr. 9",
+  "jahr": 1824,
+  "varianten": 6
+ },
+ {
+  "nr": 75,
+  "komponist": "Frédéric Chopin",
+  "werk": "Minutenwalzer",
+  "jahr": 1847,
+  "varianten": 1
+ },
+ {
+  "nr": 87,
+  "komponist": "Ludwig van Beethoven",
+  "werk": "Pastorale",
+  "jahr": 1808,
+  "varianten": 5
  }
 ]

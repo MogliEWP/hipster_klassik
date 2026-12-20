@@ -381,11 +381,18 @@ function stopA(){ try{ if(SRC) SRC.stop(); }catch(e){} SRC = null; }
 async function playA(wechsel,limit){
  const P = PIECES[S.active], box = document.getElementById('yt');
  try{
-  AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+  // iPhone: Ton auch bei aktivem Stummschalter (Safari ab iOS 16.4)
+  try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  // Ein hängender oder unterbrochener Audio-Kontext (alter Tab, Anruf, Sperrbildschirm) wird neu erzeugt
+  if(AC && (AC.state==='closed' || AC.state==='interrupted')){ try{ AC.close(); }catch(e){} AC = null; }
+  if(!AC){
+   AC = new (window.AudioContext||window.webkitAudioContext)();
+   try{ const u = AC.createBufferSource(); u.buffer = AC.createBuffer(1,1,22050); u.connect(AC.destination); u.start(0); }catch(e){}  // iOS freischalten
+  }
   const ready = AC.resume();
   stopA();
   box.innerHTML = '<p class="note">Lade\u2026</p>';
-  await ready;
+  await Promise.race([ready, new Promise(r=>setTimeout(r,2500))]);
   const nV = P.n || P.raws.length;
   if(P.cur===undefined) P.cur = Math.floor(Math.random()*nV); else if(wechsel) P.cur = (P.cur+1)%nV;
   if(!P.bufs[P.cur]){
@@ -393,9 +400,11 @@ async function playA(wechsel,limit){
    P.bufs[P.cur] = await new Promise((ok,err)=>AC.decodeAudioData(P.raws[P.cur].slice(0),ok,err));
   }
   stopA();
+  if(AC.state!=='running'){ try{ await Promise.race([AC.resume(), new Promise(r=>setTimeout(r,1500))]); }catch(e){} }
   SRC = AC.createBufferSource(); SRC.buffer = P.bufs[P.cur]; SRC.connect(AC.destination); if(limit) SRC.start(0,0,limit); else SRC.start();
-  if(limit){ box.innerHTML = '<p class="note">\u25b6 Ausschnitt l\u00e4uft ('+limit+' Sekunden)</p><button onclick="playA(false,'+limit+')">\u21ba Noch einmal</button>'; return; }
-  box.innerHTML = '<div class="row"><button class="pri" id="pb" onclick="pauseA()">\u23f8 Pause</button><button onclick="playA()">\u21ba Von vorn</button>'+((P.n||P.raws.length)>1&&S.varOpt?'<button onclick="playA(true)">Andere Version</button>':'')+'</div>';
+  const hinweis = AC.state==='running' ? '<p class="note">Kein Ton? Lautst\u00e4rke und den Stummschalter seitlich am Handy pr\u00fcfen.</p>' : '<p class="bad">Der Ton wird vom Ger\u00e4t blockiert. Bitte noch einmal auf \u201eNoch einmal\u201c tippen.</p>';
+  if(limit){ box.innerHTML = '<p class="note">\u25b6 Ausschnitt l\u00e4uft ('+limit+' Sekunden)</p><button onclick="playA(false,'+limit+')">\u21ba Noch einmal</button>'+hinweis; return; }
+  box.innerHTML = '<div class="row"><button class="pri" id="pb" onclick="pauseA()">\u23f8 Pause</button><button onclick="playA()">\u21ba Von vorn</button>'+((P.n||P.raws.length)>1&&S.varOpt?'<button onclick="playA(true)">Andere Version</button>':'')+'</div>'+hinweis;
  }catch(e){
   box.innerHTML = '<p class="bad">Die Datei konnte nicht abgespielt werden ('+((e&&e.message)||'Format?')+').</p><button class="pri big" onclick="playA()">Nochmal versuchen</button>';
  }

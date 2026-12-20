@@ -122,7 +122,7 @@ function checkHash(){
  if(S.active && S.revealed){ next(); if(S.winner!=null) return true; }
  else if(S.start>0 && S.active){ startkarteWeiter(); }
  if(used(id)){ S.msg = "Karte "+id+" wurde schon gespielt."; render(); return true; }
- S.active = id; S.pick = null; S.msg = null; save(); render(); return true;
+ S.active = id; S.pick = null; S.msg = null; save(); render(); vorladen(id); return true;
 }
 window.addEventListener("hashchange",checkHash);
 
@@ -162,7 +162,8 @@ function kartenHash(id){
 function vorladen(id){
  const P = PIECES[id]; if(!P || !P.urls) return;
  const i = Math.floor(Math.random()*(P.n||1)); P.cur = i;
- if(!P.raws[i]) fetchAudio(P,i).then(b=>{ P.raws[i] = b; }).catch(()=>{});
+ P.pf = P.pf || {};
+ if(!P.raws[i] && !P.pf[i]){ P.pf[i] = fetchAudio(P,i).then(b=>{ P.raws[i] = b; return b; }); P.pf[i].catch(()=>{ delete P.pf[i]; }); }
 }
 function kartenManuell(){
  const n = parseInt(document.getElementById("knr").value,10);
@@ -396,7 +397,7 @@ async function playA(wechsel,limit){
   const nV = P.n || P.raws.length;
   if(P.cur===undefined) P.cur = Math.floor(Math.random()*nV); else if(wechsel) P.cur = (P.cur+1)%nV;
   if(!P.bufs[P.cur]){
-   if(!P.raws[P.cur]) P.raws[P.cur] = await fetchAudio(P,P.cur);
+   if(!P.raws[P.cur]){ const pf = P.pf && P.pf[P.cur]; try{ P.raws[P.cur] = pf ? await pf : await fetchAudio(P,P.cur); }catch(e){ P.raws[P.cur] = await fetchAudio(P,P.cur); } }
    P.bufs[P.cur] = await new Promise((ok,err)=>AC.decodeAudioData(P.raws[P.cur].slice(0),ok,err));
   }
   stopA();
@@ -421,7 +422,7 @@ function playYt(){
  if(P.e) u += "&end="+P.e;
  document.getElementById("yt").innerHTML = `<div class="ytw"><iframe src="${u}" allow="autoplay; encrypted-media" allowfullscreen title="Musik"></iframe><div class="cover">&#9834;</div></div><p class="note">Unten in der Leiste kannst du pausieren oder zurückspulen.</p>`;
 }
-function rnd(){ if(!S.deck.length) return; S.active = S.deck[Math.floor(Math.random()*S.deck.length)]; S.pick=null; save(); render(); }
+function rnd(){ if(!S.deck.length) return; S.active = S.deck[Math.floor(Math.random()*S.deck.length)]; S.pick=null; save(); render(); vorladen(S.active); }
 function reveal(){
  const p = S.players[S.cur], y = PIECES[S.active].y; let ok;
  if(S.mode==="epoche") ok = S.pick===epochOf(PIECES[S.active]);
@@ -465,9 +466,9 @@ async function sbToken(){
  if(!s) return null;
  if(s.exp - Date.now() > 60000){ SES = s; return s.at; }
  try{
-  const r = await fetch(CFG.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.rt})});
+  const r = await fetchRetry(CFG.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.rt})},3);
   if(r.ok){ sesSave(await r.json()); return SES.at; }
- }catch(e){}
+ }catch(e){ if(s.exp - Date.now() > -3600000){ SES = s; return s.at; } }   // Netzwackler: nicht abmelden, alten Schl\u00fcssel versuchen
  SES = null; try{ localStorage.removeItem(SK); }catch(e){}
  return null;
 }
@@ -487,15 +488,30 @@ async function doLogin(){
  const err = await sbLogin(document.getElementById("em").value.trim(), document.getElementById("pw").value);
  if(err===""){ guardState(); render(); checkHash(); } else document.getElementById("lm").textContent = "Anmeldung fehlgeschlagen: "+err;
 }
+async function fetchRetry(url,opt,versuche){
+ let letzter;
+ for(let k=0;k<versuche;k++){
+  const ac = new AbortController(), to = setTimeout(()=>ac.abort(), 15000);
+  try{
+   const r = await fetch(url,Object.assign({},opt,{signal:ac.signal}));
+   clearTimeout(to);
+   if(r.ok || (r.status>=400 && r.status<500 && r.status!==408 && r.status!==429)) return r;   // Fehler des Aufrufs: nicht wiederholen
+   letzter = new Error("Server antwortet mit Code "+r.status);
+  }catch(e){ clearTimeout(to); letzter = e && e.name==="AbortError" ? new Error("Zeit\u00fcberschreitung, schwache Verbindung?") : e; }
+  const b = document.getElementById("yt"); if(b && k<versuche-1) b.innerHTML = '<p class="note">Verbindung langsam, neuer Versuch '+(k+2)+' von '+versuche+'\u2026</p>';
+  await new Promise(r=>setTimeout(r,800*(k+1)));
+ }
+ throw letzter || new Error("Keine Verbindung");
+}
 async function fetchAudio(P,i){
  if(CFG){
   const t = await sbToken();
   if(!t){ loginScreen("Bitte erneut anmelden."); throw new Error("Anmeldung nötig"); }
-  const r = await fetch(CFG.url+"/storage/v1/object/authenticated/"+CFG.bucket+"/"+P.files[i],{headers:{Authorization:"Bearer "+t,apikey:CFG.key}});
+  const r = await fetchRetry(CFG.url+"/storage/v1/object/authenticated/"+CFG.bucket+"/"+P.files[i],{headers:{Authorization:"Bearer "+t,apikey:CFG.key}},3);
   if(!r.ok) throw new Error("Datei nicht ladbar, Code "+r.status);
   return r.arrayBuffer();
  }
- const r = await fetch(P.urls[i]); if(!r.ok) throw new Error("Datei nicht ladbar, Code "+r.status);
+ const r = await fetchRetry(P.urls[i],{},3); if(!r.ok) throw new Error("Datei nicht ladbar, Code "+r.status);
  return r.arrayBuffer();
 }
 // Gehostete Version: Liste und Audio liegen neben dieser Datei (stuecke.json, audio/<Nr>.mp3)

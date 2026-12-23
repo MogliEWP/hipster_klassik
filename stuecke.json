@@ -425,5 +425,118 @@
   "werk": "Pastorale",
   "jahr": 1808,
   "varianten": 5
+ },
+ {
+  "nr": 93,
+  "komponist": "Bedřich Smetana",
+  "werk": "Die Moldau",
+  "jahr": 1874,
+  "varianten": 3
+ },
+ {
+  "nr": 104,
+  "komponist": "Franz Schubert",
+  "werk": "Unvollendete",
+  "jahr": 1822,
+  "varianten": 2
+ },
+ {
+  "nr": 107,
+  "komponist": "Frédéric Chopin",
+  "werk": "Regentropfen-Prélude",
+  "jahr": 1839,
+  "varianten": 1
+ },
+ {
+  "nr": 111,
+  "komponist": "Felix Mendelssohn",
+  "werk": "Die Hebriden",
+  "jahr": 1830,
+  "varianten": 2
+ },
+ {
+  "nr": 118,
+  "komponist": "Johann Strauß (Vater)",
+  "werk": "Radetzkymarsch",
+  "jahr": 1848,
+  "varianten": 1
+ },
+ {
+  "nr": 125,
+  "komponist": "Amilcare Ponchielli",
+  "werk": "Tanz der Stunden",
+  "jahr": 1876,
+  "varianten": 4
+ },
+ {
+  "nr": 140,
+  "komponist": "Pjotr Tschaikowsky",
+  "werk": "Klavierkonzert Nr. 1",
+  "jahr": 1875,
+  "varianten": 6
+ },
+ {
+  "nr": 149,
+  "komponist": "Johann Bach",
+  "werk": "Cellosuite Nr. 1, Prélude",
+  "jahr": 1720,
+  "varianten": 1
+ },
+ {
+  "nr": 150,
+  "komponist": "Claude Debussy",
+  "werk": "Clair de Lune",
+  "jahr": 1905,
+  "varianten": 2
+ },
+ {
+  "nr": 157,
+  "komponist": "Sergei Rachmaninow",
+  "werk": "Klavierkonzert Nr. 2",
+  "jahr": 1901,
+  "varianten": 6
+ },
+ {
+  "nr": 167,
+  "komponist": "Henry Mancini",
+  "werk": "The Pink Panther Theme",
+  "jahr": 1963,
+  "varianten": 1,
+  "kategorie": "Filmmusik"
+ },
+ {
+  "nr": 170,
+  "komponist": "Georges Bizet",
+  "werk": "Carmen, Habanera",
+  "jahr": 1875,
+  "varianten": 2
+ },
+ {
+  "nr": 171,
+  "komponist": "Johann Bach",
+  "werk": "Air aus der Orchestersuite Nr. 3",
+  "jahr": 1731,
+  "varianten": 1
+ },
+ {
+  "nr": 178,
+  "komponist": "Johann Bach",
+  "werk": "Das Wohltemperierte Klavier, Präludium Nr. 1",
+  "jahr": 1722,
+  "varianten": 1
+ },
+ {
+  "nr": 185,
+  "komponist": "Franz Schubert",
+  "werk": "Ave Maria",
+  "jahr": 1825,
+  "varianten": 2
+ },
+ {
+  "nr": 212,
+  "komponist": "Johann Bach",
+  "werk": "Matthäus-Passion",
+  "jahr": 1727,
+  "varianten": 7
  }
 ]
